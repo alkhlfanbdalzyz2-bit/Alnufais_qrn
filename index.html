@@ -1643,6 +1643,57 @@ body.dark .social-card svg[fill="#000"]{fill:#F3E9CF}
 footer{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px) + 34px)!important;background:#070A09!important;border-top:1px solid rgba(217,180,95,.18)}
 footer .footer-logo{font-family:var(--font-display)!important;font-weight:700!important}
 #page-home{padding-bottom:8px!important;min-height:0!important}
+.stat-num{padding-top:.3em;margin-top:-.3em}
+.xa-kick{margin-bottom:16px!important}
+.xa-name{padding-top:.1em}
+
+/* ═══ الأقسام: بطاقات احترافية ═══ */
+.xm-feature{position:relative;width:100%;max-width:560px;display:flex;align-items:center;gap:6px;min-height:168px;padding:18px 20px;margin-bottom:12px;border-radius:26px;overflow:hidden;cursor:pointer;text-align:right;
+  background:radial-gradient(80% 90% at 15% 50%,rgba(217,180,95,.22),transparent 60%),linear-gradient(135deg,#17473A 0%,#0C2A21 55%,#081A14 100%);border:1px solid rgba(217,180,95,.35);box-shadow:0 18px 40px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .15s}
+.xm-feature:active{transform:scale(.985)}
+.xm-art{order:2;flex:0 0 46%;max-width:210px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.xm-txt{flex:1;position:relative}
+.xm-kick{font-size:.82rem;font-weight:600;color:#F2D893;margin-bottom:6px}
+.xm-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.35rem,6vw,1.75rem);line-height:1.3;color:#FFF8E7}
+.xm-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;height:40px;padding:0 18px;border-radius:999px;background:var(--xa-gold-btn);color:#15110A;font-family:var(--font-display);font-weight:700;font-size:.92rem;box-shadow:0 8px 20px rgba(217,180,95,.35)}
+.xm-btn svg{width:10px;height:10px;fill:#15110A}
+.xm-grid{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.xm-tile{position:relative;aspect-ratio:1/1.08;border-radius:22px;overflow:hidden;cursor:pointer;background:#0C1411;border:1px solid var(--border);transition:transform .15s}
+.xm-tile:active{transform:scale(.97)}
+.xm-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.xm-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,10,.05) 25%,rgba(8,12,10,.55) 55%,rgba(8,12,10,.95) 100%)}
+.xm-t{position:absolute;right:14px;left:14px;bottom:13px;z-index:1;text-align:right}
+.xm-t b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.02rem;line-height:1.3;color:#fff}
+.xm-t span{display:block;margin-top:3px;font-size:.76rem;font-weight:600;color:#F2D893}
+.xu-list{width:100%;max-width:560px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--border)}
+.xu-row{display:flex;align-items:center;gap:14px;padding:13px 16px;cursor:pointer;text-align:right;transition:background .15s}
+.xu-row+.xu-row{border-top:1px solid var(--border)}
+.xu-row:active{background:var(--card2)}
+.xu-ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(217,180,95,.13);color:var(--g2)}
+.xu-ic svg{width:20px;height:20px}
+.xu-t{flex:1;min-width:0}
+.xu-t b{display:block;font-family:var(--font-display);font-weight:600;font-size:.98rem;color:var(--text)}
+.xu-t small{display:block;font-size:.78rem;color:var(--text2);margin-top:1px}
+.xu-chev{flex:0 0 18px;width:18px;height:18px;color:var(--text3)}
+.xm-feature:focus-visible,.xm-tile:focus-visible,.xu-row:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+
+/* ═══ صفحة المصحف ═══ */
+#page-mushaf>div[style*="padding:0 32px"]{padding-left:16px!important;padding-right:16px!important}
+#page-mushaf [onclick="playDailySurah()"]{border-radius:22px!important;padding:16px 18px!important;background:linear-gradient(135deg,#17473A,#0C2A21)!important;border:1px solid rgba(217,180,95,.35)!important}
+#page-mushaf [onclick="playDailySurah()"] #daily-surah-name{font-family:var(--font-display)!important;font-weight:700!important;font-size:1.2rem!important;color:#FFF8E7!important}
+#page-mushaf [onclick="playDailySurah()"] div[style*="font-size:0.7rem"]{font-size:.82rem!important;color:#F2D893!important;font-weight:600}
+#page-mushaf button[id^="qf-"]{height:44px!important;padding:0 12px!important;border-radius:999px!important;font-family:var(--font-display)!important;font-weight:600!important;font-size:.86rem!important;background:var(--card)!important;color:var(--text)!important;border:1px solid var(--border)!important}
+#page-mushaf button[id^="qf-"].on{background:var(--xa-gold-btn)!important;color:#15110A!important;border-color:transparent!important;box-shadow:0 8px 20px rgba(217,180,95,.3)}
+.search-input{height:52px!important;border-radius:999px!important;background:var(--card)!important;border:1px solid var(--border)!important;color:var(--text)!important;font-size:1rem!important;font-family:var(--font-ui)!important}
+.surah-row{border-radius:18px!important;background:var(--card)!important;border:1px solid var(--border)!important;padding:10px 12px!important;margin-bottom:8px!important;gap:12px!important;min-height:0!important}
+.surah-row:active{background:var(--card2)!important}
+.surah-num{flex:0 0 34px!important;width:34px!important;height:34px;display:grid!important;place-items:center;font-family:var(--font-display)!important;font-size:.8rem!important;font-weight:700!important;opacity:1!important;color:var(--g2)!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -82 164 164'%3E%3Cpath d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' fill='none' stroke='%23D9B45F' stroke-width='5'/%3E%3C/svg%3E") center/contain no-repeat}
+.surah-ar{font-family:var(--font-display)!important;font-weight:600!important;font-size:1.06rem!important}
+.surah-en{font-size:.74rem!important;opacity:.75!important;font-family:var(--font-ui)!important}
+.surah-verses{font-size:.74rem!important;opacity:.8!important;font-family:var(--font-ui)!important;font-weight:600;color:var(--g2)!important}
+.surah-thumb,.surah-thumb-wrap{border-radius:12px!important}
+#page-mushaf button[id^="qf-"]{white-space:nowrap!important;min-width:0!important;font-size:.8rem!important;gap:6px}
 </style>
 </head>
 <body>
@@ -1715,6 +1766,8 @@ footer .footer-logo{font-family:var(--font-display)!important;font-weight:700!im
 #intro .in-name{animation:inName 1.1s cubic-bezier(.2,.7,.2,1) 1s forwards,inDrop 1.4s cubic-bezier(.2,.7,.2,1) 1.3s forwards}
 #intro .in-orn{animation:inFade .5s ease 1.3s forwards,inDrop 1.4s cubic-bezier(.2,.7,.2,1) 1.3s forwards}
 #intro .in-ayah{animation:inFade .6s ease 1.45s forwards,inDrop 1.4s cubic-bezier(.2,.7,.2,1) 1.3s forwards}
+/* الهمزة: نوسّع مساحة التلوين فوق الحروف حتى ما ينقص رأسها */
+#intro .in-name{padding-top:.38em!important;padding-bottom:.12em!important;margin-top:calc(2px - .38em)!important;margin-bottom:-.12em}
 body.intro-on{overflow:hidden}
 #intro.skip{animation:inSkip .35s ease forwards!important}
 #intro-rim.skip{display:none}
@@ -1996,19 +2049,36 @@ body.intro-on{overflow:hidden}
     </script>
 
     <h2 class="xa-h2">الأقسام</h2>
-    <div class="hero-cards">
-      <div class="hero-card" onclick="showPage('mushaf')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="hero-card-label">المصحف الكامل</div></div>
-      <div class="hero-card" onclick="showPage('isha')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.7A9 9 0 1 1 9.3 3.6a7 7 0 0 0 11.1 11.1z"/></svg></div><div class="hero-card-label">عشائيات</div></div>
-      <div class="hero-card" onclick="showPage('featured')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/></svg></div><div class="hero-card-label">تلاوات مميزة</div></div>
-      <div class="hero-card" onclick="showPage('adiya')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-4 2-7 4-9M4 20c1.5 0 3-.5 4-2M20 20c0-4-2-7-4-9M20 20c-1.5 0-3-.5-4-2M9 9V4.5M15 9V4.5"/></svg></div><div class="hero-card-label">أدعية</div></div>
-      <div class="hero-card" onclick="showPage('azkar')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><circle cx="17.5" cy="8" r="1.5"/><circle cx="19" cy="14" r="1.5"/><circle cx="15" cy="19" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="5" cy="14" r="1.5"/><circle cx="6.5" cy="8" r="1.5"/><path d="M12 6.5v3.2"/></svg></div><div class="hero-card-label">أذكار</div></div>
-      <div class="hero-card" onclick="showPage('favourites')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="hero-card-label">المفضلة</div></div>
-      <div class="hero-card" onclick="showPage('about')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6"/></svg></div><div class="hero-card-label">نبذة عن الشيخ</div></div>
-      <div class="hero-card" onclick="showPage('lectures')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div><div class="hero-card-label">محاضرات ودروس</div></div>
-      <div class="hero-card" onclick="showPage('accounts')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M8 8l1.5-1.5a3.5 3.5 0 0 1 5 5L13 13"/><path d="M16 16l-1.5 1.5a3.5 3.5 0 0 1-5-5L11 11"/></svg></div><div class="hero-card-label">حسابات الشيخ</div></div>
-      <div class="hero-card" onclick="showPage('contact')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 9.62 9.62 0 0 1-4-.9L3 20l1.9-4.2A8.3 8.3 0 0 1 3 11.5 8.5 8.5 0 1 1 21 11.5z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></div><div class="hero-card-label">تواصل معنا</div></div>
-      <div class="hero-card" onclick="showPage('anasheed')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15a2 2 0 0 0 0-4"/><circle cx="7" cy="12" r=".9" fill="currentColor"/><circle cx="10.5" cy="12" r=".9" fill="currentColor"/><circle cx="14" cy="12" r=".9" fill="currentColor"/><path d="M4 12v3.5"/></svg></div><div class="hero-card-label">الأناشيد والمنظومات</div></div>
-      <div class="hero-card" onclick="showPage('alifbaiya')"><div class="hero-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><text x="12" y="16.2" text-anchor="middle" font-family="Amiri,serif" font-size="10" font-weight="700" fill="currentColor" stroke="none">أ ب</text></svg></div><div class="hero-card-label">ألفبائية النفيس</div></div>
+    <div class="xm-feature" role="button" tabindex="0" onclick="showPage('mushaf')">
+      <svg class="xm-art" viewBox="0 0 200 150" aria-hidden="true">
+  <defs><linearGradient id="xmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#C9A24A"/></linearGradient></defs>
+  <g transform="translate(100 78)" opacity=".18"><path d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z" fill="none" stroke="#F2D893" stroke-width="1.4" transform="scale(.9)"/><path d="M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z" fill="none" stroke="#F2D893" stroke-width="1" transform="rotate(22.5) scale(.62)"/></g>
+  <path d="M100 118 C78 104 46 104 22 112 L22 40 C46 32 78 32 100 46 Z" fill="#0F3A2E" stroke="url(#xmG)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M100 118 C122 104 154 104 178 112 L178 40 C154 32 122 32 100 46 Z" fill="#0F3A2E" stroke="url(#xmG)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M100 46 L100 118" stroke="url(#xmG)" stroke-width="2"/>
+  <g stroke="#F2D893" stroke-width="1.6" stroke-linecap="round" opacity=".75">
+    <path d="M36 56 C55 51 74 51 90 58"/><path d="M36 67 C55 62 74 62 90 69"/><path d="M36 78 C55 73 74 73 90 80"/><path d="M36 89 C55 84 74 84 90 91"/>
+    <path d="M110 58 C126 51 145 51 164 56"/><path d="M110 69 C126 62 145 62 164 67"/><path d="M110 80 C126 73 145 73 164 78"/><path d="M110 91 C126 84 145 84 164 89"/>
+  </g>
+  <path d="M90 118 L100 132 L110 118" fill="#D9B45F"/>
+</svg>
+      <div class="xm-txt"><div class="xm-kick">المصحف الكامل</div><div class="xm-title">١١٤ سورة بصوت الشيخ</div>
+      <span class="xm-btn"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>استمع</span></div>
+    </div>
+    <div class="xm-grid">
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('featured')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/vRPS-scQamg/mqdefault.jpg"><div class="xm-t"><b>تلاوات مميزة</b><span>بست روايات</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('isha')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/PgvUb6ZvoUE/mqdefault.jpg"><div class="xm-t"><b>عشائيات</b><span>من صلوات العشاء</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('lectures')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/k7OTK1lniZo/mqdefault.jpg"><div class="xm-t"><b>محاضرات ودروس</b><span>خطب ومحاضرات</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('alifbaiya')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/MUItSDvgKo0/mqdefault.jpg"><div class="xm-t"><b>ألفبائية النفيس</b><span>سلسلة حلقات</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('anasheed')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/Z4SvAOrckN8/mqdefault.jpg"><div class="xm-t"><b>الأناشيد والمنظومات</b><span>بصوت الشيخ</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('adiya')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/yT9ni654Gg4/mqdefault.jpg"><div class="xm-t"><b>أدعية</b><span>أدعية مختارة</span></div></div>
+    </div>
+    <div class="xu-list">
+      <div class="xu-row" role="button" tabindex="0" onclick="showPage('azkar')"><span class="xu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><circle cx="17.5" cy="8" r="1.5"/><circle cx="19" cy="14" r="1.5"/><circle cx="15" cy="19" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="5" cy="14" r="1.5"/><circle cx="6.5" cy="8" r="1.5"/><path d="M12 6.5v3.2"/></svg></span><span class="xu-t"><b>الأذكار</b><small>الصباح والمساء والنوم</small></span><svg class="xu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div>
+      <div class="xu-row" role="button" tabindex="0" onclick="showPage('favourites')"><span class="xu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="xu-t"><b>المفضلة</b><small>ما حفظته من مقاطع</small></span><svg class="xu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div>
+      <div class="xu-row" role="button" tabindex="0" onclick="showPage('about')"><span class="xu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6"/></svg></span><span class="xu-t"><b>نبذة عن الشيخ</b><small>سيرة الشيخ</small></span><svg class="xu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div>
+      <div class="xu-row" role="button" tabindex="0" onclick="showPage('accounts')"><span class="xu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M8 8l1.5-1.5a3.5 3.5 0 0 1 5 5L13 13"/><path d="M16 16l-1.5 1.5a3.5 3.5 0 0 1-5-5L11 11"/></svg></span><span class="xu-t"><b>حسابات الشيخ</b><small>تابع الشيخ في المنصات</small></span><svg class="xu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div>
+      <div class="xu-row" role="button" tabindex="0" onclick="showPage('contact')"><span class="xu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 9.62 9.62 0 0 1-4-.9L3 20l1.9-4.2A8.3 8.3 0 0 1 3 11.5 8.5 8.5 0 1 1 21 11.5z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="xu-t"><b>تواصل معنا</b><small>يسعدنا تواصلك</small></span><svg class="xu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div>
     </div>
   </div>
 </div>
@@ -3635,6 +3705,7 @@ function setFilter(f){
   ['all','short','baqara'].forEach(id=>{
     const btn = document.getElementById('qf-'+id);
     if(!btn) return;
+    btn.classList.toggle('on', id===f);
     const isDark = document.body.classList.contains('dark');
     if(id===f){
       btn.style.background='var(--ink)';
@@ -5393,6 +5464,7 @@ window.addEventListener('load', function(){
   _openHash();
   updatePushCard();
   xaBellState();
+  try{ var qa=document.getElementById('qf-'+(window._activeFilter||'all')); if(qa) qa.classList.add('on'); }catch(e){}
   // الزر النشط في التبويبات من أول تحميل
   [['ftab',['hafs','khalaf','warsh','qalon','sossi','shuaba']],['tab',['khutab','mahadarat','podcast']]].forEach(function(g){
     g[1].forEach(function(t){ var c=document.getElementById(g[0]+'-content-'+t), b=document.getElementById(g[0]+'-'+t);
@@ -5424,7 +5496,7 @@ window.addEventListener('load', function(){
     return META[pid]||'';
   }
   function normalize(page){
-    if(!page||page.id==='page-home'||page.id==='page-favourites') return;
+    if(!page||page.id==='page-home'||page.id==='page-favourites'||page.id==='page-mushaf') return;
     var pid=page.id.replace('page-','');
     var cards=page.querySelectorAll('[onclick*="ytOpen"],[onclick*="ytPlay"]');
     var n=0;
@@ -5447,7 +5519,7 @@ window.addEventListener('load', function(){
     if(hdr && n>1 && !hdr.querySelector('.xc-count')){ var c=document.createElement('span'); c.className='xc-count'; c.textContent=n.toLocaleString('ar-EG')+' مقطع'; hdr.appendChild(c); }
   }
   window.xcNormalizeAll=function(){ document.querySelectorAll('.page').forEach(normalize); };
-  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('xc-card')){ e.preventDefault(); e.target.click(); } });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('xc-card')||e.target.matches('.xm-feature,.xm-tile,.xu-row'))){ e.preventDefault(); e.target.click(); } });
   var _sp=window.showPage;
   window.showPage=function(id){ var r=_sp.apply(this,arguments); try{ normalize(document.getElementById('page-'+id)); }catch(e){} return r; };
   window.addEventListener('load',function(){ setTimeout(xcNormalizeAll,60); });
