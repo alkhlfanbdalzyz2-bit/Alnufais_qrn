@@ -11,4 +11,4 @@ export default async () => {
 };
 
 // كل دقيقة (UTC — ما يفرق لأن الأوقات في القائمة مكتوبة مع المنطقة الزمنية)
-export const config = { schedule: "* * * * *" };
+export const config = { schedule: "*/15 * * * *" };
