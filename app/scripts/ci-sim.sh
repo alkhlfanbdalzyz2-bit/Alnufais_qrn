@@ -18,7 +18,7 @@ print(p[-1]['udid'])")
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
 mkdir -p srv; for n in 1 2; do say -o srv/$n.aiff "$(yes 'This is a test recording for the audio player.' | head -30 | tr '\n' ' ')"; afconvert -f m4af -d aac srv/$n.aiff srv/$n.m4a; done
-(cd srv && python3 -m http.server 8123 > /dev/null 2>&1) & SRV=$!
+(cd srv && python3 ../scripts/range-server.py 8123 > "$OUT/server.log" 2>&1) & SRV=$!
 shot() { xcrun simctl io "$UDID" screenshot "$OUT/$1.png" > /dev/null 2>&1; }
 run() { # الاسم، الانتظار، جافاسكربت
   xcrun simctl terminate "$UDID" $ID 2>/dev/null
@@ -29,10 +29,12 @@ MAN='__nufaisApp.setManifest({base:"http://localhost:8123/",items:{[_ytIdFromUrl
 xcrun simctl install "$UDID" "$APP" || exit 1
 run live-home 30 "$LOG L('home',{url:location.href,plugins:Object.keys(Capacitor.Plugins),youtube:document.querySelectorAll('iframe').length})"
 run live-reminders 20 "$LOG __nufaisApp.openReminders();Capacitor.Plugins.LocalNotifications.checkPermissions().then(r=>L('perm',r))"
-run live-audio 22 "$LOG $MAN ytPlaySurah(1);var A=Capacitor.Plugins.NufaisAudio;setInterval(()=>A.getState().then(s=>L('state',{t:Date.now(),pos:s.position,playing:s.playing,loading:s.loading,dur:s.duration,id:s.id})),1000);A.download({id:_ytIdFromUrl(ALL_SURAHS[0].src),url:'http://localhost:8123/1.m4a',title:'سورة الفاتحة',tag:'المصحف الكامل'}).then(()=>A.downloads()).then(r=>L('downloaded',r)).catch(e=>L('dlerr',{m:String(e.message)}))"
+run live-audio 22 "$LOG $MAN ytPlaySurah(1);var A=Capacitor.Plugins.NufaisAudio;setInterval(()=>A.getState().then(s=>L('state',{t:Date.now(),pos:s.position,playing:s.playing,loading:s.loading,dur:s.duration,error:s.error})),1000);A.download({id:_ytIdFromUrl(ALL_SURAHS[0].src),url:'http://localhost:8123/1.m4a',title:'سورة الفاتحة',tag:'المصحف الكامل'}).then(()=>A.downloads()).then(r=>L('downloaded',r)).catch(e=>L('dlerr',{m:String(e.message)}))"
 xcrun simctl launch "$UDID" com.apple.Preferences > /dev/null; sleep 15; shot background
 xcrun simctl launch "$UDID" $ID > /dev/null; sleep 5; shot live-audio-back
 kill $SRV
+GH='__nufaisApp.setManifest({base:"https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-inbox/",items:{[_ytIdFromUrl(ALL_SURAHS[108].src)]:"109.-.m4a"}});'
+run github-audio 25 "$LOG $GH ytPlaySurah(109);var A=Capacitor.Plugins.NufaisAudio;setInterval(()=>A.getState().then(s=>L('state',{pos:s.position,playing:s.playing,loading:s.loading,dur:s.duration,failed:s.failed,error:s.error})),2000)"
 # نسخة بدون إنترنت: نطاق غير موجود
 /usr/bin/sed -i '' 's#https://alnufaisqrn.com#https://offline.invalid#' ios/App/App/capacitor.config.json
 build Debug iphonesimulator 'generic/platform=iOS Simulator' || exit 1

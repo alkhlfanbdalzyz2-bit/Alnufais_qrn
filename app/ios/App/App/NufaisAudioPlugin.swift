@@ -200,6 +200,7 @@ final class NufaisAudioPlugin: CAPPlugin, CAPBridgedPlugin {
             "playing": wantsPlay,
             "loading": wantsPlay && player.timeControlStatus != .playing,
             "failed": failed,
+            "error": player.currentItem?.error.map { "\($0)" } ?? "",
             "position": position,
             "duration": duration,
             "rate": rate
