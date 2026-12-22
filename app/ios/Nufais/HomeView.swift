@@ -5,6 +5,7 @@ struct HomeView: View {
     @ObservedObject private var player = Player.shared
     @ObservedObject private var router = Router.shared
     @ObservedObject private var library = Library.shared
+    @Environment(\.colorScheme) private var scheme
 
     private var latest: [Track] { store.catalog.latest.compactMap(store.track) }
 
@@ -37,35 +38,40 @@ struct HomeView: View {
         }
     }
 
+    /// رأس أخضر داكن في المظهرين: الثوب الأبيض يذوب في الخلفية الفاتحة. وحافة الصورة المقصوصة تلاصق حافة الشاشة.
     private var hero: some View {
-        ZStack(alignment: .bottom) {
-            LinearGradient(colors: [Color(red: 0.09, green: 0.29, blue: 0.22), .pine, .paper], startPoint: .top, endPoint: .bottom)
+        VStack(alignment: .leading, spacing: 4) {
+            Spacer()
+            Text("الشيخ").font(.medium(18, .title3)).foregroundStyle(Color.goldText)
+            Text("أحمد النفيس").font(.title(40, .largeTitle)).foregroundStyle(Color.ivory).minimumScaleFactor(0.7).lineLimit(1)
+            Button {
+                if let first = latest.first { player.play(latest, at: first.id) } else { router.tab = .mushaf }
+            } label: {
+                Label(latest.isEmpty ? "افتح المصحف" : "استمع للجديد", systemImage: latest.isEmpty ? "book.closed" : "play.fill")
+            }
+            .buttonStyle(GoldButton())
+            .padding(.top, 12)
+        }
+        .padding(.horizontal, 20)
+        .padding(.bottom, scheme == .dark ? 0 : 24)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(height: scheme == .dark ? 540 : 564)
+        .background(alignment: .topLeading) {
+            Image("Sheikh").resizable().frame(width: 460, height: 460)
+                .mask(LinearGradient(stops: [.init(color: .black, location: 0.6), .init(color: .clear, location: 0.95)], startPoint: .top, endPoint: .bottom))
+                .accessibilityHidden(true)
+        }
+        .background(alignment: .top) {
             ZStack {
                 ForEach([1.0, 0.72, 0.46], id: \.self) { scale in EightStar().stroke(Color.gold.opacity(0.35), lineWidth: 1).scaleEffect(scale) }
             }
             .frame(width: 460, height: 460)
-            .offset(y: -130)
+            .offset(y: 20)
             .accessibilityHidden(true)
-            Image("Sheikh").resizable().scaledToFit().frame(height: 380)
-                .mask(LinearGradient(stops: [.init(color: .black, location: 0.62), .init(color: .clear, location: 0.98)], startPoint: .top, endPoint: .bottom))
-                .offset(y: -84)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("الشيخ").font(.medium(18, .title3)).foregroundStyle(Color.goldText)
-                Text("أحمد النفيس").font(.title(40, .largeTitle)).foregroundStyle(Color.ink).minimumScaleFactor(0.7).lineLimit(1)
-                Button {
-                    if let first = latest.first { player.play(latest, at: first.id) } else { router.tab = .mushaf }
-                } label: {
-                    Label(latest.isEmpty ? "افتح المصحف" : "استمع للجديد", systemImage: latest.isEmpty ? "book.closed" : "play.fill")
-                }
-                .buttonStyle(GoldButton())
-                .padding(.top, 12)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 20)
         }
-        .frame(height: 540)
-        .clipped()
+        .background(LinearGradient(colors: [Color(red: 0.09, green: 0.29, blue: 0.22), .pine, scheme == .dark ? .paper : Color(red: 0.045, green: 0.15, blue: 0.115)], startPoint: .top, endPoint: .bottom))
+        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: scheme == .dark ? 0 : 28, bottomTrailingRadius: scheme == .dark ? 0 : 28))
+        .environment(\.colorScheme, .dark)
     }
 
     private func resumeCard(_ track: Track) -> some View {
@@ -143,7 +149,7 @@ struct ShelfTile: View {
         VStack(alignment: .leading, spacing: 4) {
             Spacer()
             Text(shelf.title).font(.bold(18, .headline)).foregroundStyle(Color.ivory)
-            Text("\(shelf.count.ar) مقطعًا").font(.body(14, .subheadline)).foregroundStyle(Color.ivory.opacity(0.75))
+            Text(shelf.count.clips).font(.body(14, .subheadline)).foregroundStyle(Color.ivory.opacity(0.75))
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)

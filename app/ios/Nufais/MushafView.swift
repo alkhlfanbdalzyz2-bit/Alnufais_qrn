@@ -67,6 +67,12 @@ struct MushafView: View {
 }
 
 extension Int {
+    /// «٣ مقاطع»، «٤١ مقطعًا»، «١٠٠ مقطع».
+    var clips: String {
+        let r = self % 100
+        return self == 1 ? "مقطع واحد" : self == 2 ? "مقطعان" : ar + ((3...10).contains(r) ? " مقاطع" : r >= 11 ? " مقطعًا" : " مقطع")
+    }
+
     var versesWord: String {
         let r = self % 100
         return (3...10).contains(r) ? "آيات" : r >= 11 ? "آية" : "آية"

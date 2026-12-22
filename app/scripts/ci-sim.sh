@@ -23,6 +23,7 @@ run() { # الاسم، الانتظار، متغيرات
   local n=$1 w=$2; shift 2
   xcrun simctl terminate "$UDID" $ID 2>/dev/null
   env "$@" xcrun simctl launch --console-pty "$UDID" $ID > "$OUT/$n.log" 2>&1 &
+  for _ in $(seq 60); do grep -qa NTEST "$OUT/$n.log" && break; sleep 1; done # الشاشة ظهرت فعلًا
   sleep "$w"; shot "$n"; }
 P=SIMCTL_CHILD_NUFAIS; A=${P}_SHOW_ALL=1
 U=https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-inbox

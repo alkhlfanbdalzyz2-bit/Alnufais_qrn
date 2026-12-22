@@ -117,11 +117,11 @@ enum TestHooks {
         }
         if env["NUFAIS_SAVED"] != nil, let track = Downloads.shared.tracks.first { player.play([track], at: track.id) }
         if env["NUFAIS_PLAYER"] != nil { Router.shared.showPlayer = true }
-        Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
-            let clock = player.clock
+        Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in Task { @MainActor in
+            let player = Player.shared, clock = player.clock
             print("NTEST t=\(Int(Date().timeIntervalSince1970)) playing=\(player.isPlaying) loading=\(player.isLoading) index=\(player.index) pos=\(clock.position) dur=\(clock.duration) saved=\(Downloads.shared.tracks.count) error=\(player.lastError.map { "\($0)" } ?? "-") dl=\(Downloads.shared.error ?? "-")")
             fflush(stdout)
-        }
+        } }
     }
 }
 #endif

@@ -79,8 +79,8 @@ struct PlayerView: View {
             Spacer(minLength: 0)
             ZStack(alignment: .bottom) {
                 EightStar().fill(Color.pine)
+                Image("Sheikh").resizable().scaledToFit().clipShape(EightStar())
                 EightStar().stroke(Color.gold, lineWidth: 1.5)
-                Image("Sheikh").resizable().scaledToFit().padding(.horizontal, 24).clipShape(EightStar())
             }
             .aspectRatio(1, contentMode: .fit)
             .frame(maxWidth: 320)
@@ -137,7 +137,11 @@ struct PlayerView: View {
             } label: { Image(systemName: player.sleep == .off ? "moon" : "moon.fill").font(.system(size: 20)).frame(maxWidth: .infinity, minHeight: 44) }
             .accessibilityLabel(player.sleep == .off ? "مؤقت النوم" : "مؤقت النوم مفعّل")
             downloadButton(track)
-            RoutePicker().frame(maxWidth: .infinity, minHeight: 44).accessibilityLabel("اختيار السماعة")
+            ZStack {
+                Image(systemName: "airplayaudio").font(.system(size: 20)).accessibilityHidden(true)
+                RoutePicker().accessibilityLabel("اختيار السماعة")
+            }
+            .frame(maxWidth: .infinity).frame(height: 44)
             Button { showQueue = true } label: { Image(systemName: "list.bullet").font(.system(size: 20)).frame(maxWidth: .infinity, minHeight: 44) }.accessibilityLabel("قائمة التشغيل")
         }
         .foregroundStyle(Color.ivory)
@@ -194,8 +198,8 @@ struct Scrubber: View {
 struct RoutePicker: UIViewRepresentable {
     func makeUIView(context: Context) -> AVRoutePickerView {
         let view = AVRoutePickerView()
-        view.tintColor = UIColor(Color.ivory)
-        view.activeTintColor = UIColor(Color.gold)
+        view.tintColor = .clear // الأيقونة من التطبيق ليطابق حجمها بقية الأزرار، وهذا الزر الشفاف فوقها يفتح القائمة
+        view.activeTintColor = .clear
         return view
     }
     func updateUIView(_ view: AVRoutePickerView, context: Context) {}
