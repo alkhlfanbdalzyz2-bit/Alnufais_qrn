@@ -1929,9 +1929,14 @@ body:not(.dark) #page-home{--g2:#7A5914}
 #page-home .xm-t{position:static;padding:10px 0 0;text-align:start}
 #page-home .xm-t b{display:block;font-family:var(--font-display);font-size:1.06rem;font-weight:700;line-height:1.55;color:var(--text);text-shadow:none}
 #page-home .xm-t span{display:block;font-size:.92rem;line-height:1.6;color:var(--text2);font-weight:400;text-shadow:none}
-.h2-links{position:static!important;height:auto!important;display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:0 24px;margin-top:34px;padding:14px 0 0!important;background:none!important;border:0!important;border-top:1px solid var(--border)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
-.h2-links button{min-height:46px;padding:0;border:0;background:none;color:var(--text);font-size:1rem;font-weight:500}
-.h2-links button:hover{color:var(--g2)}
+
+.h2-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.h2-links button{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;color:var(--text)}
+.h2-links .lk-i{position:relative;display:grid;place-items:center;aspect-ratio:1/.82;border-radius:14px;overflow:hidden;background:radial-gradient(90% 90% at 50% 40%,#1F6350,#0E3026);color:#F2D893;transition:filter .2s}
+.h2-links .lk-i::before{content:"";position:absolute;inset:-12%;opacity:.38;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='%23F2D893'%3E%3Cpath id='s' d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' stroke-width='1.2'/%3E%3Cpath d='M0 -80 L23.43 -56.57 L56.57 -56.57 L56.57 -23.43 L80 0 L56.57 23.43 L56.57 56.57 L23.43 56.57 L0 80 L-23.43 56.57 L-56.57 56.57 L-56.57 23.43 L-80 0 L-56.57 -23.43 L-56.57 -56.57 L-23.43 -56.57 Z' transform='scale(.66)' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.h2-links .lk-i svg{position:relative;width:38%;max-width:52px}
+.h2-links b{font-family:var(--font-display);font-size:.98rem;font-weight:700;line-height:1.5;text-align:center}
+.h2-links button:hover .lk-i{filter:brightness(1.14)}
 
 /* الشريط العلوي شفاف فوق الواجهة */
 body.h2-top>nav{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -1955,7 +1960,8 @@ body.h2-top>nav .dnav a:not(.on){color:#F3E9CF!important}
   .h2-sub{font-size:1.25rem;margin-top:18px}
   .h2-cta{max-width:min(400px,38vw);margin-top:30px}
   .h2-now{font-size:1.02rem}
-  #page-home .xm-grid{grid-template-columns:repeat(3,1fr);gap:34px 22px}
+  #page-home .xm-grid{grid-template-columns:repeat(4,1fr);gap:34px 18px}
+  .h2-links{gap:18px}.h2-links .lk-i{aspect-ratio:16/6}.h2-links b{font-size:1.1rem}.h2-links .lk-i svg{width:48px}
 }
 @media (min-width:1024px){
   #page-home h2{font-size:2.1rem!important}
@@ -1980,7 +1986,7 @@ body.h2-top>nav .dnav a:not(.on){color:#F3E9CF!important}
   .ms-quick{grid-template-columns:1fr 1fr;gap:12px;padding:0 0 0 40px}
   .ms-quick button{min-height:64px;font-size:1.15rem;border-radius:16px}
   .h2-search{max-width:520px}
-  #page-home .xm-grid{gap:44px 28px;margin-top:26px}
+  #page-home .xm-grid{gap:40px 24px;margin-top:26px}
   #page-home .xm-t b{font-size:1.3rem}
   #page-home .xm-t span{font-size:1rem}
 }
@@ -2496,9 +2502,13 @@ body.intro-on{overflow:hidden}
       <div class="xm-tile" role="button" tabindex="0" onclick="showPage('alifbaiya')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/SP2KIkiN1D4/mqdefault.jpg"><div class="xm-t"><b>ألفبائية النفيس</b><span>سلسلة حلقات</span></div></div>
       <div class="xm-tile" role="button" tabindex="0" onclick="showPage('anasheed')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/Z4SvAOrckN8/mqdefault.jpg"><div class="xm-t"><b>الأناشيد والمنظومات</b><span>بصوت الشيخ</span></div></div>
       <div class="xm-tile" role="button" tabindex="0" onclick="showPage('adiya')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/yT9ni654Gg4/mqdefault.jpg"><div class="xm-t"><b>أدعية</b><span>أدعية مختارة</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('azkar')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/fD4uDIoCn3M/mqdefault.jpg"><div class="xm-t"><b>الأذكار</b><span>الصباح والمساء والنوم</span></div></div>
+      <div class="xm-tile" role="button" tabindex="0" onclick="showPage('about')"><img loading="lazy" alt="" src="/sheikh.jpg" style="object-position:50% 38%"><div class="xm-t"><b>نبذة عن الشيخ</b><span>سيرة الشيخ</span></div></div>
       </div>
       <div class="h2-links" role="navigation" aria-label="صفحات أخرى">
-        <button onclick="showPage('azkar')">الأذكار</button><button onclick="showPage('favourites')">المفضلة</button><button onclick="showPage('about')">نبذة عن الشيخ</button><button onclick="showPage('accounts')">حسابات الشيخ</button><button onclick="showPage('contact')">تواصل معنا</button>
+        <button type="button" onclick="showPage('favourites')"><span class="lk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></span><b>المفضلة</b></button>
+        <button type="button" onclick="showPage('accounts')"><span class="lk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20.2c.7-3.9 3.6-6 7.2-6s6.500 2.100 7.200 6"/><path d="M18.300 3.200v4.600M16 5.500h4.600"/></svg></span><b>الحسابات</b></button>
+        <button type="button" onclick="showPage('contact')"><span class="lk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.600c0 4.400-3.900 7.900-8.600 7.900-1.300 0-2.600-.3-3.700-.8L3.500 20l1.500-4.100a7.500 7.500 0 0 1-1.700-4.300c0-4.400 3.900-7.900 8.600-7.900s8.600 3.500 8.600 7.900z"/><path d="M8.300 11.700h.01M12 11.700h.01M15.700 11.700h.01" stroke-width="2.200"/></svg></span><b>تواصل معنا</b></button>
       </div>
     </section>
     <script>
