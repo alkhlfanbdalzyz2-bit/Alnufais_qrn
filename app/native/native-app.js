@@ -47,13 +47,13 @@
     if (patch.on) {
       var p = await LN.requestPermissions();
       if (p.display !== 'granted') {
-        toast('الإشعارات مقفلة. افتح الإعدادات ← الإشعارات ← النفيس، وفعّل السماح بالإشعارات');
+        toast('الإشعارات متوقفة. افتح الإعدادات ← الإشعارات ← النفيس، وفعّل السماح بالإشعارات');
         return render();
       }
     }
     s[it.k] = { on: 'on' in patch ? patch.on : cur.on, time: patch.time || cur.time };
     try { await apply(s); save(s); }
-    catch (e) { toast('ما انحفظ التذكير، حاول مرة ثانية'); }
+    catch (e) { toast('تعذّر حفظ التذكير، حاول مرة أخرى'); }
     render(); bell();
   }
 
@@ -99,7 +99,7 @@
   function build() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var ov = document.createElement('div'); ov.id = 'nr-ov';
-    ov.innerHTML = '<div id="nr" role="dialog" aria-modal="true" aria-labelledby="nr-t"><h2 id="nr-t">التذكيرات</h2><p>اختر اللي تبي نذكّرك فيه ووقته.</p>' +
+    ov.innerHTML = '<div id="nr" role="dialog" aria-modal="true" aria-labelledby="nr-t"><h2 id="nr-t">التذكيرات</h2><p>اختر ما تريد التذكير به ووقته.</p>' +
       ITEMS.map(function (it) {
         return '<div class="r" data-k="' + it.k + '"><label for="nr-' + it.k + '">' + it.name + '</label>' +
           '<input type="time" aria-label="وقت ' + it.name + '"><input type="checkbox" role="switch" id="nr-' + it.k + '"></div>';
@@ -154,7 +154,7 @@
   }
   function openAudio(id, title, tag, queue, qi, favKey) {
     if (!AU) return;
-    if (!urlOf(id)) { toast(OFFLINE ? 'هذا المقطع مو محمّل. شغّل الإنترنت أو افتح تنزيلاتك' : 'الصوت لهذا المقطع غير متوفر حالياً'); return; }
+    if (!urlOf(id)) { toast(OFFLINE ? 'هذا المقطع غير محمّل. اتصل بالإنترنت أو افتح تنزيلاتك' : 'الصوت لهذا المقطع غير متوفر حالياً'); return; }
     var q = queue && queue.length ? queue : [{ id: id, title: title, tag: tag }];
     tracks = q.filter(function (x) { return urlOf(x.id); }).map(function (x) {
       return { id: x.id, url: urlOf(x.id), title: x.title || 'تلاوة', tag: x.tag || x.rwaya || tag || '', favId: x.favId };
@@ -163,7 +163,7 @@
     window._ytFavKey = favKey || 'favs_featured';
     lastId = '';
     AU.setQueue({ items: tracks, index: i }).then(function (s) { onState(s); expand(true); })
-      .catch(function () { toast('تعذّر تشغيل الصوت، حاول مرة ثانية'); });
+      .catch(function () { toast('تعذّر تشغيل الصوت، حاول مرة أخرى'); });
   }
   var lastId = '';
   function onState(s) {
@@ -211,10 +211,10 @@
     on('.rt', function () { var r = [1, 1.25, 1.5, 0.75]; AU.setRate({ rate: r[(r.indexOf(cur.rate) + 1) % r.length] }).then(onState); });
     on('.dl', function () {
       var t = tracks[cur.index], id = t && t.id; if (!t || busy[id]) return;
-      if (saved[id]) { if (confirm('تحذف هذا المقطع من تنزيلاتك؟')) AU.removeDownload({ id: id }).then(refreshSaved); return; }
+      if (saved[id]) { if (confirm('هل تريد حذف هذا المقطع من تنزيلاتك؟')) AU.removeDownload({ id: id }).then(refreshSaved); return; }
       busy[id] = 1; paint();
-      AU.download({ id: id, url: t.url, title: t.title, tag: t.tag }).then(function () { toast('تم التنزيل، وتقدر تسمعه بدون إنترنت'); })
-        .catch(function () { toast('ما اكتمل التنزيل، حاول مرة ثانية'); }).then(function () { delete busy[id]; return refreshSaved(); }).then(paint);
+      AU.download({ id: id, url: t.url, title: t.title, tag: t.tag }).then(function () { toast('اكتمل التنزيل، ويمكنك الاستماع دون إنترنت'); })
+        .catch(function () { toast('لم يكتمل التنزيل، حاول مرة أخرى'); }).then(function () { delete busy[id]; return refreshSaved(); }).then(paint);
     });
     var r = pl.querySelector('input');
     r.addEventListener('input', function () { dragging = true; pl.querySelector('.tm span').textContent = fmt(r.value / 1000 * cur.duration); });
@@ -254,7 +254,7 @@
       var list = Object.keys(saved).map(function (k) { return saved[k]; }), ov = document.createElement('div');
       ov.className = 'nr-list';
       ov.innerHTML = '<div role="dialog" aria-modal="true" aria-label="تنزيلاتي"><h2>تنزيلاتي</h2><p></p><button class="done" type="button">تم</button></div>';
-      ov.querySelector('p').textContent = list.length ? 'تشتغل بدون إنترنت.' : 'ما عندك تنزيلات. افتح أي تلاوة واضغط «تنزيل».';
+      ov.querySelector('p').textContent = list.length ? 'تعمل دون إنترنت.' : 'لا توجد تنزيلات. افتح أي تلاوة واضغط «تنزيل».';
       list.forEach(function (t) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'it'; b.innerHTML = '<b></b><small></small>';
         b.firstChild.textContent = t.title; b.lastChild.textContent = t.tag;
@@ -268,7 +268,7 @@
 
   function offlineBar() {
     var d = document.createElement('div'); d.id = 'nr-off'; d.setAttribute('role', 'status');
-    d.innerHTML = '<span>بدون إنترنت: الأذكار وتنزيلاتك شغّالة.</span><button type="button">إعادة المحاولة</button>';
+    d.innerHTML = '<span>أنت دون اتصال. الأذكار وتنزيلاتك متاحة.</span><button type="button">إعادة المحاولة</button>';
     d.querySelector('button').onclick = function () { location.replace(SITE); };
     document.body.appendChild(d);
     window.addEventListener('online', function () { location.replace(SITE); });
