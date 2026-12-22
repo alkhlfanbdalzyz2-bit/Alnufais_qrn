@@ -5,16 +5,32 @@ const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 const keyFor = (endpoint) => crypto.createHash("sha256").update(endpoint).digest("hex");
 
+// خوادم الإشعارات المعروفة فقط (قوقل، أبل، موزيلا، مايكروسوفت): غيرها ممكن يستغل خادمنا لإرسال طلبات لأي عنوان
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|jmt17\.google\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/;
+const bytes = (s) => (typeof s === "string" && s.length < 200 ? Buffer.from(s, "base64url").length : 0);
+
 function validSub(s) {
-  return s && typeof s.endpoint === "string" && s.endpoint.startsWith("https://") && s.endpoint.length < 1000 &&
-    s.keys && typeof s.keys.p256dh === "string" && typeof s.keys.auth === "string" &&
-    s.keys.p256dh.length < 200 && s.keys.auth.length < 100;
+  if (!s || typeof s.endpoint !== "string" || s.endpoint.length >= 1000 || !s.keys) return false;
+  let u;
+  try { u = new URL(s.endpoint); } catch { return false; }
+  return u.protocol === "https:" && !u.port && !u.username && !u.password && PUSH_HOSTS.test(u.hostname) &&
+    bytes(s.keys.p256dh) === 65 && bytes(s.keys.auth) === 16;
 }
+
+// قراءة JSON بحد أقصى للحجم
+async function readJson(req, max = 8000) {
+  const text = await req.text();
+  if (text.length > max) throw new Error("too large");
+  return JSON.parse(text);
+}
+
+// مسار داخل الموقع فقط
+const localPath = (v) => { const s = String(v || "/").trim(); return /^\/(?![/\\])/.test(s) ? s.slice(0, 200) : "/"; };
 
 // POST = اشتراك ، DELETE = إلغاء
 export async function handleSubscribe(req, store) {
   let body;
-  try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  try { body = await readJson(req); } catch { return json({ error: "bad json" }, 400); }
   const sub = body && body.subscription;
   if (!validSub(sub)) return json({ error: "invalid subscription" }, 400);
   const key = keyFor(sub.endpoint);
@@ -29,17 +45,23 @@ function safeEqual(a, b) {
   return x.length === y.length && x.length > 0 && crypto.timingSafeEqual(x, y);
 }
 
+// كل محاولة فاشلة تنسجل في سجلات Netlify (بدون كلمة المرور)
+function isAdmin(req, env) {
+  if (env.ADMIN_KEY && safeEqual(req.headers.get("x-admin-key"), env.ADMIN_KEY)) return true;
+  console.warn("ADMIN_DENIED " + new URL(req.url).pathname);
+  return false;
+}
+
 // POST {title, body, url} مع ترويسة x-admin-key
 export async function handleSend(req, store, env, send = sendPush) {
   if (req.method !== "POST") return json({ error: "method" }, 405);
-  if (!env.ADMIN_KEY || !safeEqual(req.headers.get("x-admin-key"), env.ADMIN_KEY)) return json({ error: "كلمة المرور غير صحيحة" }, 401);
+  if (!isAdmin(req, env)) return json({ error: "كلمة المرور غير صحيحة" }, 401);
   if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return json({ error: "مفاتيح VAPID غير مضبوطة في Netlify" }, 500);
   let b;
-  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  try { b = await readJson(req); } catch { return json({ error: "bad json" }, 400); }
   const title = String(b.title || "").trim().slice(0, 120);
   const text = String(b.body || "").trim().slice(0, 300);
-  let url = String(b.url || "/").trim();
-  if (!url.startsWith("/")) url = "/";
+  const url = localPath(b.url);
   if (!title) return json({ error: "اكتب عنوان الإشعار" }, 400);
 
   const r = await broadcast({ title, body: text, url, tag: "nufais-" + Date.now() }, store, env, send);
@@ -83,7 +105,7 @@ export async function runQueue(queue, store, meta, env, now = Date.now(), send =
     const mark = "sent:" + item.id;
     if (await meta.get(mark)) continue;                      // انرسل قبل
     await meta.set(mark, new Date(now).toISOString());       // نسجّل قبل الإرسال لمنع التكرار
-    let url = String(item.url || "/"); if (!url.startsWith("/")) url = "/";
+    const url = localPath(item.url);
     const r = await broadcast({ title: String(item.title).slice(0, 120), body: String(item.body || "").slice(0, 300), url, tag: "nufais-" + item.id }, store, env, send);
     log.push({ id: item.id, ...r });
   }
@@ -92,7 +114,7 @@ export async function runQueue(queue, store, meta, env, now = Date.now(), send =
 
 // عدد المشتركين (للوحة الإدارة)
 export async function handleCount(req, store, env) {
-  if (!env.ADMIN_KEY || !safeEqual(req.headers.get("x-admin-key"), env.ADMIN_KEY)) return json({ error: "كلمة المرور غير صحيحة" }, 401);
+  if (!isAdmin(req, env)) return json({ error: "كلمة المرور غير صحيحة" }, 401);
   const { blobs } = await store.list();
   return json({ count: blobs.length });
 }
