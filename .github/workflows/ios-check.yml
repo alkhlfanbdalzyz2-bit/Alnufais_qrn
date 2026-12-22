@@ -1,4 +1,4 @@
-# يبني تطبيق الآيفون على ماك ويجرّبه في المحاكي (بدون حساب مطوّر)، ويحط النتيجة في فرع ios-app-ci
+# يبني تطبيق الآيفون على ماك ويجرّبه في المحاكي (بدون حساب مطوّر)، ويحط النتيجة في فرع ios-app-ci-<الجهاز>
 name: iOS check
 on:
   push:
@@ -11,8 +11,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-26
-    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +28,7 @@ jobs:
         run: |
           mkdir -p out; cp -R out /tmp/res; cd /tmp/res
           echo "commit ${{ github.sha }} job ${{ job.status }}" > STATUS.txt
-          git init -q -b ios-app-ci
+          git init -q -b ios-app-ci-${{ matrix.os }}
           git config user.name github-actions; git config user.email github-actions@github.com
           git add -A; git commit -qm "CI results [skip ci] [skip netlify]"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-app-ci
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-app-ci-${{ matrix.os }}
