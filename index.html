@@ -1917,15 +1917,6 @@ body:not(.dark) #page-home{--g2:#7A5914}
 .h2-listen svg{width:17px;fill:currentColor}.h2-listen small{font-size:.86rem;font-weight:500;color:#40594D}
 .h2-link{min-height:44px;margin-top:14px;padding:0 12px;border:0;background:none;color:#F2D893;font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:6px}
 
-/* الروايات */
-.h2-riw{margin-top:56px!important}
-.h2-riwlist{margin-top:10px;display:grid;grid-template-columns:1fr}
-.h2-riwlist button{display:flex;align-items:baseline;gap:10px;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);text-align:start;transition:color .2s}
-.h2-riwlist b{font-family:var(--font-display);font-weight:700;font-size:1.6rem;line-height:1.5}
-.h2-riwlist span{font-size:1rem;color:var(--text2)}
-.h2-riwlist i{margin-inline-start:auto;font-style:normal;font-size:.95rem;color:var(--g2);font-weight:600}
-.h2-riwlist button:hover b{color:var(--g2)}
-
 /* الأقسام: الصورة نظيفة والاسم تحتها */
 .h2-secs{margin-top:56px!important;padding-bottom:44px}
 #page-home .xm-grid{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin:18px 0 0}
@@ -1962,7 +1953,6 @@ body.h2-top>nav .dnav a:not(.on){color:#F3E9CF!important}
   .h2-sub{font-size:1.25rem;margin-top:18px}
   .h2-cta{max-width:min(400px,38vw);margin-top:30px}
   .h2-now{font-size:1.02rem}
-  .h2-riwlist{grid-template-columns:1fr 1fr;column-gap:48px}
   #page-home .xm-grid{grid-template-columns:repeat(3,1fr);gap:34px 22px}
   .h2-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
   .h2-search{margin:0;flex:0 1 340px}
@@ -1983,9 +1973,6 @@ body.h2-top>nav .dnav a:not(.on){color:#F3E9CF!important}
   .h2-mushaf{margin-top:88px;padding:64px 0 52px}
   .h2-dial{height:210px}
   .h2-s{font-size:2.5rem;height:170px;padding:0 46px}
-  .h2-riw,.h2-secs{margin-top:88px!important}
-  .h2-riwlist{grid-template-columns:repeat(3,1fr);margin-top:18px}
-  .h2-riwlist b{font-size:2rem}
   #page-home .xm-grid{gap:44px 28px;margin-top:26px}
   #page-home .xm-t b{font-size:1.3rem}
   #page-home .xm-t span{font-size:1rem}
@@ -2151,6 +2138,16 @@ body:not(.dark) .page:not(#page-home):not(#z0){--g2:#7A5914}
 #page-search:not(#z0) .gsearch-clear{left:8px!important;width:44px!important;height:44px!important;background:none!important;border:0!important;color:var(--text2)!important;font-size:1rem!important}
 #page-search:not(#z0) .gsearch-results>div:last-child{font-size:.95rem!important;color:var(--text2)!important;opacity:1!important}
 #page-mushaf:not(#z0) button[onclick*="listened"]{font-size:.95rem!important}
+/* الروايات: ستة أقسام ظاهرة كلها بدون سحب */
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) div:has(>button[id^="ftab-"]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:20px 0 10px!important;padding-block:0!important;overflow:visible!important;border:0!important}
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"]{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:auto!important;min-height:98px;padding:12px 4px!important;border-radius:16px!important;background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--border)!important;color:var(--text)!important;transition:background .2s}
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"] b{font-family:var(--font-display);font-weight:700;font-size:1.16rem;line-height:1.5}
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"] span{font-size:.88rem;font-weight:400;line-height:1.5;color:var(--text2)}
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"] i{font-style:normal;font-size:.84rem;font-weight:600;line-height:1.5;color:var(--g2)}
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"].on{background:var(--xa-gold-btn)!important;box-shadow:none!important;color:#15110A!important}
+#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"].on span,#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"].on i{color:#3B2D0C}
+@media (min-width:1024px){#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) div:has(>button[id^="ftab-"]){grid-template-columns:repeat(6,minmax(0,1fr));gap:14px!important;margin:32px 0 18px!important}#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"]{min-height:116px}#page-featured:not(#z0):not(#z1):not(#z2):not(#z3) button[id^="ftab-"] b{font-size:1.4rem}}
+nav .nav-dark{width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;padding:0!important;flex:0 0 42px!important}
 </style>
 </head>
 <body>
@@ -2463,11 +2460,6 @@ body.intro-on{overflow:hidden}
       <button class="h2-link" onclick="showPage('mushaf')">كل السور (١١٤)</button>
     </section>
 
-    <section class="h2-wrap h2-riw" aria-labelledby="h2-rh">
-      <h2 id="h2-rh">الروايات</h2>
-      <div class="h2-riwlist" id="h2-riwlist"></div>
-    </section>
-
     <section class="h2-wrap h2-secs" aria-labelledby="h2-sh">
       <h2 id="h2-sh">الأقسام</h2>
       <div class="xm-grid">
@@ -2505,11 +2497,10 @@ body.intro-on{overflow:hidden}
         window.h2Step=function(n){ used=true; to(cur+n,true); };
         var want=start, center=function(){ if(!dial.offsetWidth) return; lock=true; to(want,false); requestAnimationFrame(function(){ to(want,false); lock=false; paint(); }); };
         center(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(center); if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',center); addEventListener('resize',center);
-        /* الروايات: العدد من محتوى الموقع نفسه */
-        document.getElementById('h2-riwlist').innerHTML=[['hafs','حفص','عن عاصم'],['khalaf','خلف','عن حمزة'],['warsh','ورش','عن نافع'],['qalon','قالون','عن نافع'],['sossi','السوسي','عن أبي عمرو'],['shuaba','شعبة','عن عاصم']].map(function(r){
-          var ids={}; document.querySelectorAll('#ftab-content-'+r[0]+' [onclick*="ytOpenFeat"]').forEach(function(e){ ids[e.getAttribute('onclick')]=1; }); var n=Object.keys(ids).length;
-          var c=n===1?'تلاوة':n===2?'تلاوتان':AR(n)+(n<=10?' تلاوات':' تلاوة');
-          return '<button onclick="showPage(\'featured\');showFTab(\''+r[0]+'\')"><b>'+r[1]+'</b><span>'+r[2]+'</span><i>'+c+'</i></button>'; }).join('');
+        /* أقسام الروايات داخل التلاوات المميزة: العدد من محتوى الموقع نفسه */
+        ['hafs','khalaf','warsh','qalon','sossi','shuaba'].forEach(function(r){
+          var ids={}, i=document.querySelector('#ftab-'+r+' i'); document.querySelectorAll('#ftab-content-'+r+' [onclick*="ytOpenFeat"]').forEach(function(e){ ids[e.getAttribute('onclick')]=1; });
+          var n=Object.keys(ids).length; if(i) i.textContent=n===1?'تلاوة':n===2?'تلاوتان':AR(n)+(n<=10?' تلاوات':' تلاوة'); });
         /* الشريط العلوي شفاف فوق الصورة فقط */
         function top(){ document.body.classList.toggle('h2-top', document.getElementById('page-home').classList.contains('active') && scrollY<60); }
         addEventListener('scroll',top,{passive:true}); new MutationObserver(function(){ top(); if(document.getElementById('page-home').classList.contains('active')) requestAnimationFrame(center); }).observe(document.getElementById('page-home'),{attributes:true,attributeFilter:['class']}); top();
@@ -2690,12 +2681,12 @@ updateBottomTabs('home');}" style="background:none;border:none;font-family:'IBM 
   <div class="section-header" style="padding-top:48px"><span class="section-label">مختارات</span><h2 class="section-title">تلاوات مميزة</h2><div class="section-line"></div></div>
 
   <div style="max-width:700px;margin:0 auto;padding:0 32px;display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap">
-    <button id="ftab-hafs" onclick="showFTab('hafs')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.4);background:var(--ink);color:var(--g3);transition:all .2s;border-radius:2px">حفص عن عاصم</button>
-    <button id="ftab-khalaf" onclick="showFTab('khalaf')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px">خلف عن حمزة</button>
-    <button id="ftab-warsh" onclick="showFTab('warsh')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px">ورش عن نافع</button>
-    <button id="ftab-qalon" onclick="showFTab('qalon')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px">قالون عن نافع</button>
-    <button id="ftab-sossi" onclick="showFTab('sossi')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px">السوسي عن أبي عمرو</button>
-    <button id="ftab-shuaba" onclick="showFTab('shuaba')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px">شعبة عن عاصم</button>
+    <button id="ftab-hafs" onclick="showFTab('hafs')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.4);background:var(--ink);color:var(--g3);transition:all .2s;border-radius:2px"><b>حفص</b><span>عن عاصم</span><i></i></button>
+    <button id="ftab-khalaf" onclick="showFTab('khalaf')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px"><b>خلف</b><span>عن حمزة</span><i></i></button>
+    <button id="ftab-warsh" onclick="showFTab('warsh')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px"><b>ورش</b><span>عن نافع</span><i></i></button>
+    <button id="ftab-qalon" onclick="showFTab('qalon')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px"><b>قالون</b><span>عن نافع</span><i></i></button>
+    <button id="ftab-sossi" onclick="showFTab('sossi')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px"><b>السوسي</b><span>عن أبي عمرو</span><i></i></button>
+    <button id="ftab-shuaba" onclick="showFTab('shuaba')" style="flex:1;min-width:120px;padding:11px 8px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:0.82rem;cursor:pointer;border:1px solid rgba(154,117,32,.25);background:transparent;color:var(--text);transition:all .2s;border-radius:2px"><b>شعبة</b><span>عن عاصم</span><i></i></button>
   </div>
 
   <div id="ftab-content-hafs" style="max-width:700px;margin:0 auto;padding:0 32px 120px;display:grid;gap:14px">
