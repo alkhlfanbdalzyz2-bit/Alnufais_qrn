@@ -1,0 +1,30 @@
+# يبني تطبيق الآيفون على ماك ويجرّبه في المحاكي (بدون حساب مطوّر)، ويحط النتيجة في فرع ios-app-ci
+name: iOS check
+on:
+  push:
+    branches: [ios-app]
+    paths: ['app/**', '.github/workflows/ios-check.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ios-check
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Build and test
+        run: bash app/scripts/ci-sim.sh
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p out; cp -R out /tmp/res; cd /tmp/res
+          echo "commit ${{ github.sha }} job ${{ job.status }}" > STATUS.txt
+          git init -q -b ios-app-ci
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -qm "CI results [skip ci] [skip netlify]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-app-ci

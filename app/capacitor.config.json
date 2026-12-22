@@ -1,0 +1,16 @@
+{
+  "appId": "com.alnufaisqrn.app",
+  "appName": "النفيس",
+  "webDir": "www",
+  "backgroundColor": "#0A0E0C",
+  "appendUserAgent": "NufaisApp/1.0",
+  "server": {
+    "url": "https://alnufaisqrn.com",
+    "errorPath": "index.html"
+  },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 4000, "launchAutoHide": true, "backgroundColor": "#0A0E0C", "showSpinner": false },
+    "LocalNotifications": { "presentationOptions": ["banner", "list", "sound"] }
+  }
+}

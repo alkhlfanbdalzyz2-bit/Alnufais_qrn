@@ -1,0 +1,19 @@
+{
+  "name": "alnufais-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "sync": "node scripts/build-www.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/splash-screen": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "node": "^24.24.0"
+  }
+}
