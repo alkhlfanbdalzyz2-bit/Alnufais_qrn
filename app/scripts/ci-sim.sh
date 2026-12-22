@@ -1,46 +1,47 @@
 #!/bin/bash
-# بناء + تجربة حقيقية في محاكي الآيفون: الموقع الحي، الصوت والشاشة في الخلفية، التنزيل، ثم بدون إنترنت
+# بناء + تجربة حقيقية في محاكي الآيفون: كل الشاشات، الصوت من النت وفي الخلفية، التنزيل، ثم التشغيل من الجهاز
 set -uo pipefail
 cd "$(dirname "$0")/.."; OUT="$PWD/../out"; mkdir -p "$OUT"; ID=com.alnufaisqrn.app
 xcodebuild -version | tee "$OUT/xcode.txt"
-npm ci --no-fund --no-audit && npm run sync || exit 1
-/usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/App/App/Info.plist # للاختبار فقط
-build() { xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration "$1" -sdk "$2" -destination "$3" -derivedDataPath build "${@:4}" > "$OUT/build-$1.log" 2>&1; local r=$?; grep -E "error:|warning:.*App/App/|BUILD" "$OUT/build-$1.log" | sort -u | tail -40 | tee "$OUT/build-$1.txt"; tail -c 6000 "$OUT/build-$1.log" > "$OUT/t" && mv "$OUT/t" "$OUT/build-$1.log"; return $r; }
-build Release iphoneos 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO || exit 1
-build Debug iphonesimulator 'generic/platform=iOS Simulator' || exit 1
-APP=build/Build/Products/Debug-iphonesimulator/App.app
-
+build() { xcodebuild -project ios/Nufais.xcodeproj -scheme Nufais -configuration "$1" -destination "$2" -derivedDataPath "build-$1" "${@:3}" > "$OUT/build-$1.log" 2>&1; local r=$?; grep -E "error:|warning:.*Nufais/|\.swift:[0-9]+.*warning:|BUILD" "$OUT/build-$1.log" | sort -u | head -60 > "$OUT/build-$1.txt"; tail -c 6000 "$OUT/build-$1.log" > "$OUT/t-$1" && mv "$OUT/t-$1" "$OUT/build-$1.log"; return $r; }
+build Debug 'generic/platform=iOS Simulator' & D=$!
+build Release 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO & R=$!
 UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 d=[x for v in json.load(sys.stdin)['devices'].values() for x in v if 'iPhone' in x['name']]
 p=[x for x in d if 'Pro Max' in x['name']] or d
 print(p[-1]['udid'])")
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
-xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
-mkdir -p srv; for n in 1 2; do say -o srv/$n.aiff "$(yes 'This is a test recording for the audio player.' | head -30 | tr '\n' ' ')"; afconvert -f m4af -d aac srv/$n.aiff srv/$n.m4a; done
-(cd srv && python3 ../scripts/range-server.py 8123 > "$OUT/server.log" 2>&1) & SRV=$!
-shot() { xcrun simctl io "$UDID" screenshot "$OUT/$1.png" > /dev/null 2>&1; }
-run() { # الاسم، الانتظار، جافاسكربت
+xcrun simctl boot "$UDID"
+wait $D; d=$?; wait $R; r=$?; cat "$OUT"/build-*.txt
+[ $d = 0 ] && [ $r = 0 ] || exit 1
+xcrun simctl bootstatus "$UDID" -b > /dev/null
+du -sh build-Release/Build/Products/Release-iphoneos/Nufais.app | tee "$OUT/size.txt"
+xcrun simctl install "$UDID" build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app || exit 1
+shot() { xcrun simctl io "$UDID" screenshot "$OUT/$1.png" > /dev/null 2>&1; sips -Z 1400 "$OUT/$1.png" > /dev/null 2>&1; }
+run() { # الاسم، الانتظار، متغيرات
+  local n=$1 w=$2; shift 2
   xcrun simctl terminate "$UDID" $ID 2>/dev/null
-  SIMCTL_CHILD_NUFAIS_TEST_JS="$3" xcrun simctl launch --console-pty "$UDID" $ID > "$OUT/$1.log" 2>&1 &
-  sleep "$2"; shot "$1"; }
-LOG='function L(t,x){console.log("NTEST "+t+" "+JSON.stringify(x||{}))};'
-MAN='__nufaisApp.setManifest({base:"http://localhost:8123/",items:{[_ytIdFromUrl(ALL_SURAHS[0].src)]:"1.m4a",[_ytIdFromUrl(ALL_SURAHS[1].src)]:"2.m4a"}});'
-xcrun simctl install "$UDID" "$APP" || exit 1
-run live-home 30 "$LOG L('home',{url:location.href,plugins:Object.keys(Capacitor.Plugins),youtube:document.querySelectorAll('iframe').length})"
-run live-reminders 20 "$LOG __nufaisApp.openReminders();Capacitor.Plugins.LocalNotifications.checkPermissions().then(r=>L('perm',r))"
-run live-audio 22 "$LOG $MAN ytPlaySurah(1);var A=Capacitor.Plugins.NufaisAudio;setInterval(()=>A.getState().then(s=>L('state',{t:Date.now(),pos:s.position,playing:s.playing,loading:s.loading,dur:s.duration,error:s.error})),1000);A.download({id:_ytIdFromUrl(ALL_SURAHS[0].src),url:'http://localhost:8123/1.m4a',title:'سورة الفاتحة',tag:'المصحف الكامل'}).then(()=>A.downloads()).then(r=>L('downloaded',r)).catch(e=>L('dlerr',{m:String(e.message)}))"
-xcrun simctl launch "$UDID" com.apple.Preferences > /dev/null; sleep 15; shot background
-xcrun simctl launch "$UDID" $ID > /dev/null; sleep 5; shot live-audio-back
-kill $SRV
-GH='__nufaisApp.setManifest({base:"https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-inbox/",items:{[_ytIdFromUrl(ALL_SURAHS[108].src)]:"109.-.m4a"}});'
-run github-audio 25 "$LOG $GH ytPlaySurah(109);var A=Capacitor.Plugins.NufaisAudio;setInterval(()=>A.getState().then(s=>L('state',{pos:s.position,playing:s.playing,loading:s.loading,dur:s.duration,failed:s.failed,error:s.error})),2000)"
-# نسخة بدون إنترنت: نطاق غير موجود
-/usr/bin/sed -i '' 's#https://alnufaisqrn.com#https://offline.invalid#' ios/App/App/capacitor.config.json
-build Debug iphonesimulator 'generic/platform=iOS Simulator' || exit 1
-xcrun simctl terminate "$UDID" $ID; xcrun simctl install "$UDID" "$APP"
-run offline-home 20 "$LOG L('offline',{url:location.href});showPage('azkar')"
-run offline-audio 20 "$LOG var A=Capacitor.Plugins.NufaisAudio;A.downloads().then(r=>{L('downloads',r);__nufaisApp.openDownloads();setTimeout(()=>document.querySelector('.nr-list .it').click(),1500)});setInterval(()=>A.getState().then(s=>L('state',{pos:s.position,playing:s.playing,failed:s.failed})),2000)"
+  env "$@" xcrun simctl launch --console-pty "$UDID" $ID > "$OUT/$n.log" 2>&1 &
+  sleep "$w"; shot "$n"; }
+P=SIMCTL_CHILD_NUFAIS; A=${P}_SHOW_ALL=1
+U=https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-inbox
+run home 12 $A
+run mushaf 6 $A ${P}_TAB=mushaf
+run recitations 6 $A ${P}_TAB=recitations
+run shelf 6 $A ${P}_TAB=recitations ${P}_SHELF=riwayat
+run azkar 6 $A ${P}_TAB=azkar
+run library 6 $A ${P}_TAB=library
+run reminders 6 $A ${P}_TAB=library ${P}_PAGE=reminders
+run about 6 $A ${P}_TAB=library ${P}_PAGE=about
+run player 24 $A "${P}_PLAY=$U/109.-.m4a,$U/default.m4a" ${P}_PLAYER=1 ${P}_DOWNLOAD=1
+xcrun simctl launch "$UDID" com.apple.Preferences > /dev/null; sleep 45; shot background # ينتهي المقطع الأول ويبدأ الثاني في الخلفية
+xcrun simctl launch "$UDID" $ID > /dev/null; sleep 4; shot player-back
+run saved 14 $A ${P}_TAB=library ${P}_PAGE=downloads ${P}_SAVED=1
+run real-home 8 ${P}_TAB=mushaf # كما يراه المستخدم: ما له صوت فقط
+xcrun simctl ui "$UDID" appearance light; xcrun simctl spawn "$UDID" defaults write $ID appearance system
+run light-home 8 $A
+run light-azkar 6 $A ${P}_TAB=azkar ${P}_AZKAR=masa
 xcrun simctl terminate "$UDID" $ID
-for f in "$OUT"/*.log; do echo "== $(basename "$f")"; grep -a NTEST "$f" | tail -45; done > "$OUT/summary.txt"
+for f in player saved real-home; do echo "== $f"; grep -a NTEST "$OUT/$f.log"; done > "$OUT/summary.txt"
 cat "$OUT/summary.txt"
