@@ -4890,7 +4890,7 @@ function _doGSearch(q){
     return item.title.toLowerCase().indexOf(term)!==-1||item.sub.toLowerCase().indexOf(term)!==-1;
   });
   if(!matches.length){
-    res.innerHTML='<div class="gsearch-empty">لا توجد نتائج لـ «'+q+'»</div>';
+    res.innerHTML='<div class="gsearch-empty"></div>'; res.firstChild.textContent='لا توجد نتائج لـ «'+q+'»';
     return;
   }
   var groups={},order=[];
@@ -5229,10 +5229,12 @@ function favBackupImport(){
     var n = 0;
     _FAV_KEYS.forEach(function(k){
       if(!(k in data)) return;
-      if(k === 'khatma'){ localStorage.setItem(k, data[k]); return; }
+      if(k === 'khatma'){ localStorage.setItem(k, parseInt(data[k])||0); return; }
       // دمج بدون تكرار مع الموجود
       var cur = []; try{ cur = JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){}
       var inc = JSON.parse(data[k]||'[]');
+      // معرّفات فقط (حروف وأرقام): الكود الملصوق ممكن يكون من شخص ثاني
+      inc = inc.filter(function(x){ return /^[\w-]{1,40}$/.test(String(x)); });
       inc.forEach(function(x){ if(cur.map(String).indexOf(String(x)) === -1){ cur.push(x); n++; } });
       localStorage.setItem(k, JSON.stringify(cur));
     });
