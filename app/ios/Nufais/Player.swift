@@ -167,7 +167,7 @@ final class Player: ObservableObject {
             failed = true
             lastError = item.error
             isPlaying = false
-            error = "تعذّر تشغيل المقطع. تأكد من الاتصال بالإنترنت، أو استمع إلى ما نزّلته."
+            error = L("تعذّر تشغيل المقطع. تأكد من الاتصال بالإنترنت، أو استمع إلى ما نزّلته.", "This recitation could not be played. Check your connection, or play one of your downloads.")
         }
         refresh()
     }
@@ -252,9 +252,9 @@ final class Player: ObservableObject {
     private func updateNowPlaying() {
         guard let track = current, loaded else { return }
         var info: [String: Any] = [
-            MPMediaItemPropertyTitle: track.title,
-            MPMediaItemPropertyArtist: "الشيخ أحمد النفيس",
-            MPMediaItemPropertyAlbumTitle: track.tag,
+            MPMediaItemPropertyTitle: track.title.tr,
+            MPMediaItemPropertyArtist: L("الشيخ أحمد النفيس", "Sheikh Ahmad Alnufais"),
+            MPMediaItemPropertyAlbumTitle: track.tag.tr,
             MPMediaItemPropertyPlaybackDuration: clock.duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: clock.position,
             MPNowPlayingInfoPropertyPlaybackRate: player.timeControlStatus == .playing ? rate : 0

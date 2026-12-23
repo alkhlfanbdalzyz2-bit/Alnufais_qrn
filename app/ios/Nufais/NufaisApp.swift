@@ -21,7 +21,7 @@ final class Router: ObservableObject {
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
-        UIView.appearance().semanticContentAttribute = .forceRightToLeft
+        Language.applyToUIKit()
         let bar = UINavigationBar.appearance(), ink = UIColor(Color.ink)
         if let large = UIFont(name: "Alexandria-Bold", size: 30), let small = UIFont(name: "Alexandria-Bold", size: 17) {
             bar.largeTitleTextAttributes = [.font: large, .foregroundColor: ink]
@@ -52,12 +52,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 struct NufaisApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @AppStorage("appearance") private var appearance = Appearance.dark
+    @AppStorage("language") private var language = Language.ar.rawValue
 
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environment(\.layoutDirection, .rightToLeft)
-                .environment(\.locale, Locale(identifier: "ar"))
+                .id(language) // تُبنى الشاشات من جديد عند تغيير اللغة
+                .environment(\.layoutDirection, Language.current.direction)
+                .environment(\.locale, Language.current.locale)
                 .preferredColorScheme(appearance.scheme)
                 .tint(.goldText)
         }
@@ -72,18 +74,18 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: $router.tab) {
-            HomeView().tabItem { Label("الرئيسية", systemImage: "house") }.tag(Tab.home)
-            MushafView().tabItem { Label("المصحف", systemImage: "book.closed") }.tag(Tab.mushaf)
-            RecitationsView().tabItem { Label("التلاوات", systemImage: "waveform") }.tag(Tab.recitations)
-            AzkarView().tabItem { Label("الأذكار", systemImage: "sun.max") }.tag(Tab.azkar)
-            LibraryView().tabItem { Label("مكتبتي", systemImage: "star") }.tag(Tab.library)
+            HomeView().tabItem { Label(L("الرئيسية", "Home"), systemImage: "house") }.tag(Tab.home)
+            MushafView().tabItem { Label(L("المصحف", "Quran"), systemImage: "book.closed") }.tag(Tab.mushaf)
+            RecitationsView().tabItem { Label(L("التلاوات", "Recitations"), systemImage: "waveform") }.tag(Tab.recitations)
+            AzkarView().tabItem { Label(L("الأذكار", "Adhkar"), systemImage: "sun.max") }.tag(Tab.azkar)
+            LibraryView().tabItem { Label(L("مكتبتي", "Library"), systemImage: "star") }.tag(Tab.library)
         }
         .sheet(isPresented: $router.showPlayer) {
             PlayerView()
-                .environment(\.layoutDirection, .rightToLeft)
-                .environment(\.locale, Locale(identifier: "ar"))
+                .environment(\.layoutDirection, Language.current.direction)
+                .environment(\.locale, Language.current.locale)
         }
-        .alert("تنبيه", isPresented: message) { Button("حسنًا", role: .cancel) {} } message: { Text(player.error ?? downloads.error ?? "") }
+        .alert(L("تنبيه", "Notice"), isPresented: message) { Button(L("حسنًا", "OK"), role: .cancel) {} } message: { Text(player.error ?? downloads.error ?? "") }
         .task { await ContentStore.shared.refresh() }
         .onChange(of: phase) { value in
             guard value == .active else { return }
@@ -104,11 +106,16 @@ struct RootView: View {
 /// للاختبار الآلي ولقطات الشاشة فقط، ولا يدخل في نسخة المتجر.
 @MainActor
 enum TestHooks {
+    private static var started = false
     static func run() {
+        guard !started else { return }
+        started = true
         let env = ProcessInfo.processInfo.environment, store = ContentStore.shared, player = Player.shared
         if let tab = env["NUFAIS_TAB"].flatMap(Tab.init) { Router.shared.tab = tab }
         if let id = env["NUFAIS_SHELF"], let shelf = store.catalog.sections.first(where: { $0.id == id }) { Router.shared.recitationsPath = [shelf] }
         if let page = env["NUFAIS_PAGE"].flatMap(LibraryPage.init) { Router.shared.libraryPath = [page] }
+        if env["NUFAIS_TOUR"] != nil { Task { await tour() } }
+        if env["NUFAIS_SWITCH"] != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 4) { Language.use(Language.current.other) } }
         if let id = env["NUFAIS_AZKAR"] { Router.shared.azkar = id }
         if let url = env["NUFAIS_PLAY"] {
             let tracks = url.split(separator: ",").enumerated().map { Track(id: "test\($0.offset)", title: "سورة الكافرون", tag: "المصحف المرتل", url: String($0.element)) }
@@ -122,6 +129,39 @@ enum TestHooks {
             print("NTEST t=\(Int(Date().timeIntervalSince1970)) playing=\(player.isPlaying) loading=\(player.isLoading) index=\(player.index) pos=\(clock.position) dur=\(clock.duration) saved=\(Downloads.shared.tracks.count) error=\(player.lastError.map { "\($0)" } ?? "-") dl=\(Downloads.shared.error ?? "-")")
             fflush(stdout)
         } }
+    }
+
+    /// جولة مصوّرة على الشاشات لمعاينة التطبيق.
+    private static func tour() async {
+        let router = Router.shared, store = ContentStore.shared, player = Player.shared
+        func wait(_ seconds: Double) async { try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000)) }
+        await wait(5)
+        router.tab = .mushaf
+        await wait(4)
+        let surahs = store.catalog.surahs.compactMap(store.track)
+        if let track = surahs.dropFirst(35).first { player.play(surahs, at: track.id) }
+        await wait(3)
+        router.showPlayer = true
+        await wait(9)
+        router.showPlayer = false
+        await wait(1.5)
+        router.tab = .recitations
+        await wait(3)
+        if let shelf = store.catalog.sections.first(where: { $0.id == "ramadan" }) { router.recitationsPath = [shelf] }
+        await wait(4)
+        router.tab = .azkar
+        await wait(2)
+        if let dhikr = store.catalog.azkar.first(where: { $0.id == router.azkar })?.items.first { Library.shared.count(dhikr) }
+        await wait(3)
+        router.tab = .library
+        await wait(3)
+        router.tab = .home
+        await wait(2)
+        Language.use(.en)
+        await wait(4)
+        router.tab = .mushaf
+        await wait(4)
+        router.tab = .home
     }
 }
 #endif

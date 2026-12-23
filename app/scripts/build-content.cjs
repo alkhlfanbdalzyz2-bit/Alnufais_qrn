@@ -38,6 +38,10 @@ const app = path.join(__dirname, '..'), site = path.join(app, '../index.html');
   if (fs.existsSync(extra)) c.sections.splice(1, 0, ...JSON.parse(fs.readFileSync(extra)).sections);
   const a = JSON.parse(fs.readFileSync(path.join(app, 'audio.json')));
   c.audio = Object.fromEntries(Object.entries(a.items).map(([k, f]) => [k, new URL(f, a.base).href]));
+  c.en = JSON.parse(fs.readFileSync(path.join(app, 'en.json'))); // أسماء الأقسام والسور والمصادر بالإنجليزية
+  c.soon = c.sections.filter(s => !s.groups.some(g => g.items.some(i => c.audio[i.id]))).map(s => s.id); // «قريبًا» إلى أن يصل صوتها
+  const missing = [...new Set([...c.surahs.map(s => 'سورة ' + s.name), ...c.sections.flatMap(s => [s.title, ...s.groups.flatMap(g => [g.title, ...g.items.map(i => i.tag)])]), ...c.latest.map(x => x.tag), ...c.azkar.flatMap(z => [z.title, ...z.items.map(i => i.source)])])].filter(x => !c.en[x]);
+  if (missing.length) throw new Error('بلا ترجمة: ' + missing);
   const items = c.sections.flatMap(s => s.groups.flatMap(g => g.items.map(i => ({ ...i, g: g.id })))), all = [...c.surahs, ...items];
   if (c.surahs.length !== 114 || all.some(x => !/^[\w-]{1,40}$/.test(x.id)) || items.some(x => !x.title) || c.azkar.some(z => !z.items.length)) throw new Error('محتوى ناقص: ' + JSON.stringify(items.filter(x => !x.title)));
   fs.writeFileSync(path.join(app, 'ios/Nufais/content.json'), JSON.stringify(c));

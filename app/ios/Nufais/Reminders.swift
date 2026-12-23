@@ -3,19 +3,35 @@ import UserNotifications
 
 struct Reminder: Codable, Identifiable {
     let id: String
-    let title: String
-    let body: String
     var weekday: Int?
     var hour: Int
     var minute: Int
     var isOn = false
 
     static let defaults = [
-        Reminder(id: "sabah", title: "أذكار الصباح", body: "حان وقت أذكار الصباح", hour: 6, minute: 0),
-        Reminder(id: "masa", title: "أذكار المساء", body: "حان وقت أذكار المساء", hour: 17, minute: 0),
-        Reminder(id: "nawm", title: "أذكار النوم", body: "لا تنسَ أذكار النوم", hour: 22, minute: 30),
-        Reminder(id: "kahf", title: "سورة الكهف يوم الجمعة", body: "اليوم يوم الجمعة، لا تنسَ سورة الكهف", weekday: 6, hour: 9, minute: 0)
+        Reminder(id: "sabah", hour: 6, minute: 0),
+        Reminder(id: "masa", hour: 17, minute: 0),
+        Reminder(id: "nawm", hour: 22, minute: 30),
+        Reminder(id: "kahf", weekday: 6, hour: 9, minute: 0)
     ]
+
+    var title: String {
+        switch id {
+        case "sabah": return L("أذكار الصباح", "Morning adhkar")
+        case "masa": return L("أذكار المساء", "Evening adhkar")
+        case "nawm": return L("أذكار النوم", "Bedtime adhkar")
+        default: return L("سورة الكهف يوم الجمعة", "Al-Kahf on Friday")
+        }
+    }
+
+    var body: String {
+        switch id {
+        case "sabah": return L("حان وقت أذكار الصباح", "It is time for the morning adhkar")
+        case "masa": return L("حان وقت أذكار المساء", "It is time for the evening adhkar")
+        case "nawm": return L("لا تنسَ أذكار النوم", "Remember the bedtime adhkar")
+        default: return L("اليوم يوم الجمعة، لا تنسَ سورة الكهف", "Today is Friday. Remember Surah Al-Kahf")
+        }
+    }
 }
 
 @MainActor
@@ -51,8 +67,19 @@ final class Reminders: ObservableObject {
         guard let i = list.firstIndex(where: { $0.id == id }) else { return }
         change(&list[i])
         UserDefaults.standard.set(try? JSONEncoder().encode(list), forKey: "reminders")
-        let item = list[i], center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [id])
+        await schedule(list[i])
+    }
+
+    /// التذكيرات المفعّلة تُجدول من جديد لتصل باللغة المختارة.
+    func languageChanged() {
+        objectWillChange.send()
+        let active = list.filter(\.isOn)
+        Task { for item in active { await schedule(item) } }
+    }
+
+    private func schedule(_ item: Reminder) async {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [item.id])
         guard item.isOn else { return }
         let content = UNMutableNotificationContent()
         content.title = item.title
@@ -60,6 +87,6 @@ final class Reminders: ObservableObject {
         content.sound = .default
         var when = DateComponents(hour: item.hour, minute: item.minute)
         when.weekday = item.weekday
-        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true)))
+        try? await center.add(UNNotificationRequest(identifier: item.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true)))
     }
 }

@@ -32,6 +32,8 @@ struct Shelf: Codable, Identifiable, Hashable {
     let title: String
     var groups: [ItemGroup]
     var count: Int { groups.reduce(0) { $0 + $1.items.count } }
+    /// قسم معروض بلا مقاطع بعد: «قريبًا».
+    var isSoon: Bool { count == 0 }
 }
 
 struct Dhikr: Codable, Identifiable, Hashable {
@@ -54,6 +56,9 @@ struct Catalog: Codable {
     var latest: [Item]
     var azkar: [AzkarSet]
     var audio: [String: String]
+    /// أقسام تُعرض بكلمة «قريبًا» إلى أن يصل صوتها. تُدار من ملف المحتوى دون تحديث التطبيق.
+    var soon: [String]?
+    var en: [String: String]?
 
     /// يُبقي ما له صوت فقط، فلا تظهر بطاقة لا تعمل.
     func playable() -> Catalog {
@@ -69,7 +74,8 @@ struct Catalog: Codable {
                 return group
             }.filter { !$0.items.isEmpty }
             return section
-        }.filter { !$0.groups.isEmpty }
+        }.filter { !$0.groups.isEmpty || (soon ?? []).contains($0.id) }
+        copy.sections = copy.sections.filter { !$0.isSoon } + copy.sections.filter(\.isSoon)
         return copy
     }
 }
@@ -100,6 +106,7 @@ final class ContentStore: ObservableObject {
 
     private static func decode(_ data: Data) -> Catalog? {
         guard let all = try? JSONDecoder().decode(Catalog.self, from: data) else { return nil }
+        Language.words = all.en ?? [:]
         #if DEBUG
         if ProcessInfo.processInfo.environment["NUFAIS_SHOW_ALL"] != nil { return all }
         #endif
@@ -146,13 +153,13 @@ extension String {
 }
 
 extension Int {
-    /// أرقام عربية كما في الموقع.
+    /// أرقام عربية في الواجهة العربية، و123 في الإنجليزية.
     var ar: String { String(self).arabicDigits }
 }
 
 extension String {
     var arabicDigits: String {
-        String(map { c in c.isASCII && c.isNumber ? Character(UnicodeScalar(0x0660 + UInt32(c.wholeNumberValue!))!) : c })
+        Language.current == .en ? self : String(map { c in c.isASCII && c.isNumber ? Character(UnicodeScalar(0x0660 + UInt32(c.wholeNumberValue!))!) : c })
     }
 }
 

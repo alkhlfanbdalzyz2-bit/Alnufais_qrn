@@ -42,12 +42,12 @@ struct HomeView: View {
     private var hero: some View {
         VStack(alignment: .leading, spacing: 4) {
             Spacer()
-            Text("الشيخ").font(.medium(18, .title3)).foregroundStyle(Color.goldText)
-            Text("أحمد النفيس").font(.title(40, .largeTitle)).foregroundStyle(Color.ivory).minimumScaleFactor(0.7).lineLimit(1)
+            Text(L("الشيخ", "Sheikh")).font(.medium(18, .title3)).foregroundStyle(Color.goldText)
+            Text(L("أحمد النفيس", "Ahmad Alnufais")).font(.title(40, .largeTitle)).foregroundStyle(Color.ivory).minimumScaleFactor(0.7).lineLimit(1)
             Button {
                 if let first = latest.first { player.play(latest, at: first.id) } else { router.tab = .mushaf }
             } label: {
-                Label(latest.isEmpty ? "افتح المصحف" : "استمع للجديد", systemImage: latest.isEmpty ? "book.closed" : "play.fill")
+                Label(latest.isEmpty ? L("افتح المصحف", "Open the Quran") : L("استمع للجديد", "Play the latest"), systemImage: latest.isEmpty ? "book.closed" : "play.fill")
             }
             .buttonStyle(GoldButton())
             .padding(.top, 12)
@@ -56,7 +56,7 @@ struct HomeView: View {
         .padding(.bottom, scheme == .dark ? 0 : 24)
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: scheme == .dark ? 540 : 564)
-        .background(alignment: .topLeading) {
+        .background(alignment: Language.current == .ar ? .topLeading : .topTrailing) { // حافة الصورة المقصوصة دائمًا على يمين الشاشة
             Image("Sheikh").resizable().frame(width: 460, height: 460)
                 .mask(LinearGradient(stops: [.init(color: .black, location: 0.6), .init(color: .clear, location: 0.95)], startPoint: .top, endPoint: .bottom))
                 .accessibilityHidden(true)
@@ -71,6 +71,16 @@ struct HomeView: View {
         }
         .background(LinearGradient(colors: [Color(red: 0.09, green: 0.29, blue: 0.22), .pine, scheme == .dark ? .paper : Color(red: 0.045, green: 0.15, blue: 0.115)], startPoint: .top, endPoint: .bottom))
         .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: scheme == .dark ? 0 : 28, bottomTrailingRadius: scheme == .dark ? 0 : 28))
+        .overlay(alignment: Language.current == .ar ? .topTrailing : .topLeading) {
+            LanguageButton()
+                .buttonStyle(.plain)
+                .foregroundStyle(Color.ivory)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Color.pine.opacity(0.7), in: Capsule())
+                .overlay(Capsule().stroke(Color.gold.opacity(0.5)))
+                .padding(.top, 62).padding(.horizontal, 20)
+        }
         .environment(\.colorScheme, .dark)
     }
 
@@ -78,8 +88,8 @@ struct HomeView: View {
         HStack(spacing: 16) {
             Button { router.showPlayer = true } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(player.isPlaying ? "تستمع الآن" : "أكمل من حيث توقفت").font(.body(14, .subheadline)).foregroundStyle(Color.faded)
-                    Text(track.title).font(.bold(18, .headline)).foregroundStyle(Color.ink)
+                    Text(player.isPlaying ? L("تستمع الآن", "Now playing") : L("أكمل من حيث توقفت", "Continue where you stopped")).font(.body(14, .subheadline)).foregroundStyle(Color.faded)
+                    Text(track.title.tr).font(.bold(18, .headline)).foregroundStyle(Color.ink)
                     ClockText(clock: player.clock)
                 }
                 .multilineTextAlignment(.leading)
@@ -102,7 +112,7 @@ struct HomeView: View {
                 Image(systemName: set.icon).font(.system(size: 24)).foregroundStyle(Color.goldText).frame(width: 32)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(set.fullTitle).font(.bold(18, .headline)).foregroundStyle(Color.ink)
-                    Text(library.done(set) == set.items.count ? "أتممتها اليوم" : "\(library.done(set).ar) من \(set.items.count.ar)").font(.body(14, .subheadline)).foregroundStyle(Color.faded)
+                    Text(library.done(set) == set.items.count ? L("أتممتها اليوم", "Completed today") : L("\(library.done(set).ar) من \(set.items.count.ar)", "\(library.done(set).ar) of \(set.items.count.ar)")).font(.body(14, .subheadline)).foregroundStyle(Color.faded)
                 }
                 Spacer()
                 Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.faded)
@@ -117,7 +127,7 @@ struct HomeView: View {
 
     private var latestList: some View {
         VStack(spacing: 8) {
-            SectionTitle("جديد الشيخ")
+            SectionTitle(L("جديد الشيخ", "Latest"))
             VStack(spacing: 0) {
                 ForEach(latest.prefix(5)) { track in
                     TrackRow(track: track, queue: latest) { EmptyView() }
@@ -129,7 +139,7 @@ struct HomeView: View {
 
     private var shelves: some View {
         VStack(spacing: 16) {
-            SectionTitle("الأقسام")
+            SectionTitle(L("الأقسام", "Sections"))
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(store.catalog.sections) { shelf in
                     Button {
@@ -137,6 +147,7 @@ struct HomeView: View {
                         router.tab = .recitations
                     } label: { ShelfTile(shelf: shelf) }
                     .buttonStyle(.plain)
+                    .disabled(shelf.isSoon)
                 }
             }
         }
@@ -148,8 +159,8 @@ struct ShelfTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Spacer()
-            Text(shelf.title).font(.bold(18, .headline)).foregroundStyle(Color.ivory)
-            Text(shelf.count.clips).font(.body(14, .subheadline)).foregroundStyle(Color.ivory.opacity(0.75))
+            Text(shelf.title.tr).font(.bold(18, .headline)).foregroundStyle(Color.ivory)
+            Text(shelf.isSoon ? L("قريبًا", "Coming soon") : shelf.count.clips).font(.body(14, .subheadline)).foregroundStyle(Color.ivory.opacity(0.75))
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
@@ -159,6 +170,7 @@ struct ShelfTile: View {
         }
         .background(Color.pine)
         .clipShape(RoundedRectangle(cornerRadius: 16))
+        .opacity(shelf.isSoon ? 0.55 : 1)
         .accessibilityElement(children: .combine)
     }
 }
@@ -167,12 +179,13 @@ struct ClockText: View {
     @ObservedObject var clock: PlayerClock
     var body: some View {
         if clock.duration > 0 {
-            Text("\(Nufais.clock(clock.position)) من \(Nufais.clock(clock.duration))").font(.body(14, .subheadline)).monospacedDigit().foregroundStyle(Color.faded)
+            Text(L("\(Nufais.clock(clock.position)) من \(Nufais.clock(clock.duration))", "\(Nufais.clock(clock.position)) of \(Nufais.clock(clock.duration))")).font(.body(14, .subheadline)).monospacedDigit().foregroundStyle(Color.faded)
         }
     }
 }
 
 extension AzkarSet {
-    var fullTitle: String { id == "salah" ? "الأذكار بعد الصلاة" : "أذكار " + title }
+    var arabicTitle: String { id == "salah" ? "الأذكار بعد الصلاة" : "أذكار " + title }
+    var fullTitle: String { arabicTitle.tr }
     var icon: String { ["sabah": "sun.max", "masa": "sunset", "nawm": "moon.stars"][id] ?? "hands.sparkles" }
 }

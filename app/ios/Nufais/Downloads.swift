@@ -94,7 +94,7 @@ final class Downloads: NSObject, ObservableObject, URLSessionDownloadDelegate {
             tracks.insert(track, at: 0)
             save()
         } catch {
-            self.error = "لم يكتمل تنزيل «\(track.title)». حاول مرة أخرى."
+            self.error = L("لم يكتمل تنزيل «\(track.title)». حاول مرة أخرى.", "“\(track.title.tr)” did not finish downloading. Please try again.")
         }
     }
 
@@ -102,7 +102,7 @@ final class Downloads: NSObject, ObservableObject, URLSessionDownloadDelegate {
         guard let track = Self.track(task) else { return }
         progress[track.id] = nil
         if let error, (error as? URLError)?.code != .cancelled {
-            self.error = "لم يكتمل تنزيل «\(track.title)». تأكد من الاتصال وحاول مرة أخرى."
+            self.error = L("لم يكتمل تنزيل «\(track.title)». تأكد من الاتصال وحاول مرة أخرى.", "“\(track.title.tr)” did not finish downloading. Check your connection and try again.")
         }
     }
 

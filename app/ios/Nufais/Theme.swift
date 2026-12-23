@@ -99,6 +99,6 @@ extension View {
 enum Appearance: String, CaseIterable, Identifiable {
     case system, light, dark
     var id: String { rawValue }
-    var title: String { ["system": "تلقائي", "light": "فاتح", "dark": "داكن"][rawValue]! }
+    var title: String { ["system": L("تلقائي", "Automatic"), "light": L("فاتح", "Light"), "dark": L("داكن", "Dark")][rawValue]! }
     var scheme: ColorScheme? { self == .light ? .light : self == .dark ? .dark : nil }
 }

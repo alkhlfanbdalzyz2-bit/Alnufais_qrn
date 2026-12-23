@@ -9,8 +9,8 @@ struct RecitationsView: View {
         NavigationStack(path: $router.recitationsPath) {
             Group { if query.isEmpty { shelves } else { results } }
                 .background(Color.paper)
-                .navigationTitle("التلاوات")
-                .searchable(text: $query, prompt: "ابحث في كل المقاطع")
+                .navigationTitle(L("التلاوات", "Recitations"))
+                .searchable(text: $query, prompt: L("ابحث في كل المقاطع", "Search all recitations"))
                 .navigationDestination(for: Shelf.self) { ShelfView(shelf: $0) }
                 .miniPlayer()
         }
@@ -20,19 +20,19 @@ struct RecitationsView: View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(store.catalog.sections) { shelf in
-                    NavigationLink(value: shelf) { ShelfTile(shelf: shelf) }.buttonStyle(.plain)
+                    NavigationLink(value: shelf) { ShelfTile(shelf: shelf) }.buttonStyle(.plain).disabled(shelf.isSoon)
                 }
             }
             .padding(20)
-            if store.catalog.sections.isEmpty { EmptyNote(icon: "waveform", title: "لا توجد مقاطع بعد", note: "ستظهر التلاوات هنا فور إضافتها.") }
+            if store.catalog.sections.isEmpty { EmptyNote(icon: "waveform", title: L("لا توجد مقاطع بعد", "Nothing here yet"), note: L("ستظهر التلاوات هنا فور إضافتها.", "Recitations appear here as soon as they are added.")) }
         }
     }
 
     private var results: some View {
-        let found = store.allTracks.filter { ($0.title + " " + $0.tag).matches(query) }
+        let found = store.allTracks.filter { [$0.title, $0.title.tr, $0.tag, $0.tag.tr].joined(separator: " ").matches(query) }
         return List {
             ForEach(found) { track in TrackRow(track: track, queue: found) { EmptyView() }.plainRow() }
-            if found.isEmpty { EmptyNote(icon: "magnifyingglass", title: "لا نتائج", note: "جرّب كلمة أخرى، مثل اسم سورة أو رواية.").listRowBackground(Color.clear).listRowSeparator(.hidden) }
+            if found.isEmpty { EmptyNote(icon: "magnifyingglass", title: L("لا نتائج", "No results"), note: L("جرّب كلمة أخرى، مثل اسم سورة أو رواية.", "Try another word, such as a surah name.")).listRowBackground(Color.clear).listRowSeparator(.hidden) }
         }
         .plainList()
     }
@@ -52,7 +52,7 @@ struct ShelfView: View {
             ForEach(tracks) { track in TrackRow(track: track, queue: tracks) { EmptyView() }.plainRow() }
         }
         .plainList()
-        .navigationTitle(shelf.title)
+        .navigationTitle(shelf.title.tr)
         .navigationBarTitleDisplayMode(.inline)
         .miniPlayer()
     }
@@ -62,7 +62,7 @@ struct ShelfView: View {
             HStack(spacing: 8) {
                 ForEach(shelf.groups) { item in
                     let on = item.id == group?.id
-                    Button(item.title) { selected = item.id }
+                    Button(item.title.tr) { selected = item.id }
                         .buttonStyle(.plain)
                         .font(.medium(14, .subheadline))
                         .foregroundStyle(on ? Color.onGold : .ink)

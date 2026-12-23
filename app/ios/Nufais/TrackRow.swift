@@ -19,19 +19,19 @@ struct TrackRow<Leading: View>: View {
                 HStack(spacing: 12) {
                     leading()
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(title ?? track.title).font(.medium()).foregroundStyle(isCurrent ? Color.goldText : .ink)
+                        Text(title ?? track.title.tr).font(.medium()).foregroundStyle(isCurrent ? Color.goldText : .ink)
                             .fixedSize(horizontal: false, vertical: true)
                         HStack(spacing: 6) {
                             if downloads.isSaved(track.id) {
-                                Image(systemName: "arrow.down.circle.fill").font(.system(size: 13)).foregroundStyle(Color.emerald).accessibilityLabel("محمّلة")
+                                Image(systemName: "arrow.down.circle.fill").font(.system(size: 13)).foregroundStyle(Color.emerald).accessibilityLabel(L("محمّلة", "Downloaded"))
                             }
-                            Text(downloads.progress[track.id].map { "جاري التنزيل \(Int($0 * 100).ar)٪" } ?? detail ?? track.tag)
+                            Text(downloads.progress[track.id].map { L("جاري التنزيل \(Int($0 * 100).ar)٪", "Downloading \(Int($0 * 100).ar)%") } ?? detail ?? track.tag.tr)
                                 .font(.body(14, .subheadline)).foregroundStyle(Color.faded)
                         }
                     }
                     Spacer(minLength: 0)
                     if isCurrent {
-                        Image(systemName: player.isPlaying ? "speaker.wave.2.fill" : "pause.fill").foregroundStyle(Color.goldText).accessibilityLabel(player.isPlaying ? "تعمل الآن" : "متوقفة")
+                        Image(systemName: player.isPlaying ? "speaker.wave.2.fill" : "pause.fill").foregroundStyle(Color.goldText).accessibilityLabel(player.isPlaying ? L("تعمل الآن", "Playing") : L("متوقفة", "Paused"))
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -42,7 +42,7 @@ struct TrackRow<Leading: View>: View {
             Menu { TrackMenu(track: track) } label: {
                 Image(systemName: "ellipsis").foregroundStyle(Color.faded).frame(width: 44, height: 44).contentShape(Rectangle())
             }
-            .accessibilityLabel("خيارات \(title ?? track.title)")
+            .accessibilityLabel(L("خيارات \(title ?? track.title)", "Options for \(title ?? track.title.tr)"))
         }
     }
 }
@@ -54,19 +54,19 @@ struct TrackMenu: View {
 
     var body: some View {
         Button { library.toggleFavourite(track) } label: {
-            library.isFavourite(track.id) ? Label("إزالة من المفضلة", systemImage: "star.slash") : Label("إضافة إلى المفضلة", systemImage: "star")
+            library.isFavourite(track.id) ? Label(L("إزالة من المفضلة", "Remove from favourites"), systemImage: "star.slash") : Label(L("إضافة إلى المفضلة", "Add to favourites"), systemImage: "star")
         }
         if downloads.isSaved(track.id) {
-            Button(role: .destructive) { downloads.remove(track.id) } label: { Label("حذف التنزيل", systemImage: "trash") }
+            Button(role: .destructive) { downloads.remove(track.id) } label: { Label(L("حذف التنزيل", "Delete download"), systemImage: "trash") }
         } else if downloads.progress[track.id] != nil {
-            Button { downloads.cancel(track.id) } label: { Label("إلغاء التنزيل", systemImage: "xmark") }
+            Button { downloads.cancel(track.id) } label: { Label(L("إلغاء التنزيل", "Cancel download"), systemImage: "xmark") }
         } else {
-            Button { downloads.start(track) } label: { Label("تنزيل", systemImage: "arrow.down.circle") }
+            Button { downloads.start(track) } label: { Label(L("تنزيل", "Download"), systemImage: "arrow.down.circle") }
         }
         Button { library.toggleListened(track.id) } label: {
-            library.listened.contains(track.id) ? Label("لم أستمع إليها", systemImage: "circle") : Label("استمعت إليها", systemImage: "checkmark.circle")
+            library.listened.contains(track.id) ? Label(L("لم أستمع إليها", "Mark as not heard"), systemImage: "circle") : Label(L("استمعت إليها", "Mark as heard"), systemImage: "checkmark.circle")
         }
-        ShareLink(item: URL(string: "https://alnufaisqrn.com")!, message: Text("\(track.title) — الشيخ أحمد النفيس")) { Label("مشاركة", systemImage: "square.and.arrow.up") }
+        ShareLink(item: URL(string: "https://alnufaisqrn.com")!, message: Text(L("\(track.title) — الشيخ أحمد النفيس", "\(track.title.tr) — Sheikh Ahmad Alnufais"))) { Label(L("مشاركة", "Share"), systemImage: "square.and.arrow.up") }
     }
 }
 

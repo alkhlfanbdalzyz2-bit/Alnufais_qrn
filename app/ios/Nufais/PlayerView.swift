@@ -14,7 +14,7 @@ struct PlayButton: View {
             .frame(width: size, height: size)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(player.isPlaying ? "إيقاف مؤقت" : "تشغيل")
+        .accessibilityLabel(player.isPlaying ? L("إيقاف مؤقت", "Pause") : L("تشغيل", "Play"))
     }
 }
 
@@ -27,16 +27,16 @@ struct MiniPlayer: View {
             HStack(spacing: 8) {
                 Button { router.showPlayer = true } label: {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(track.title).font(.bold(15, .subheadline)).foregroundStyle(Color.ink).lineLimit(1)
-                        Text(player.isLoading ? "جاري التحميل…" : track.tag).font(.body(13, .footnote)).foregroundStyle(Color.faded).lineLimit(1)
+                        Text(track.title.tr).font(.bold(15, .subheadline)).foregroundStyle(Color.ink).lineLimit(1)
+                        Text(player.isLoading ? L("جاري التحميل…", "Loading…") : track.tag.tr).font(.body(13, .footnote)).foregroundStyle(Color.faded).lineLimit(1)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("يفتح المشغّل")
+                .accessibilityHint(L("يفتح المشغّل", "Opens the player"))
                 PlayButton(size: 40)
-                Button(action: player.stop) { Image(systemName: "xmark").foregroundStyle(Color.faded).frame(width: 40, height: 44) }.accessibilityLabel("إغلاق المشغّل")
+                Button(action: player.stop) { Image(systemName: "xmark").foregroundStyle(Color.faded).frame(width: 40, height: 44) }.accessibilityLabel(L("إغلاق المشغّل", "Close the player"))
             }
             .padding(.leading, 16).padding(.trailing, 4).padding(.vertical, 6)
             .background(Color.card, in: RoundedRectangle(cornerRadius: 16))
@@ -65,15 +65,15 @@ struct PlayerView: View {
         .environment(\.colorScheme, .dark)
         .presentationDragIndicator(.visible)
         .onChange(of: player.current == nil) { if $0 { dismiss() } }
-        .sheet(isPresented: $showQueue) { QueueView().environment(\.layoutDirection, .rightToLeft).presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $showQueue) { QueueView().environment(\.layoutDirection, Language.current.direction).presentationDetents([.medium, .large]) }
     }
 
     private func content(_ track: Track) -> some View {
         VStack(spacing: 20) {
             HStack {
-                Button { dismiss() } label: { Image(systemName: "chevron.down").font(.system(size: 18, weight: .semibold)).frame(width: 44, height: 44) }.accessibilityLabel("إغلاق")
+                Button { dismiss() } label: { Image(systemName: "chevron.down").font(.system(size: 18, weight: .semibold)).frame(width: 44, height: 44) }.accessibilityLabel(L("إغلاق", "Close"))
                 Spacer()
-                Menu { TrackMenu(track: track) } label: { Image(systemName: "ellipsis").font(.system(size: 18, weight: .semibold)).frame(width: 44, height: 44) }.accessibilityLabel("خيارات")
+                Menu { TrackMenu(track: track) } label: { Image(systemName: "ellipsis").font(.system(size: 18, weight: .semibold)).frame(width: 44, height: 44) }.accessibilityLabel(L("خيارات", "Options"))
             }
             .foregroundStyle(Color.ivory)
             Spacer(minLength: 0)
@@ -88,14 +88,14 @@ struct PlayerView: View {
             Spacer(minLength: 0)
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(track.title).font(.title(22, .title2)).foregroundStyle(Color.ivory).lineLimit(3).minimumScaleFactor(0.8)
-                    Text(track.tag).font(.body()).foregroundStyle(Color.ivory.opacity(0.7))
+                    Text(track.title.tr).font(.title(22, .title2)).foregroundStyle(Color.ivory).lineLimit(3).minimumScaleFactor(0.8)
+                    Text(track.tag.tr).font(.body()).foregroundStyle(Color.ivory.opacity(0.7))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button { library.toggleFavourite(track) } label: {
                     Image(systemName: library.isFavourite(track.id) ? "star.fill" : "star").font(.system(size: 22)).foregroundStyle(Color.gold).frame(width: 44, height: 44)
                 }
-                .accessibilityLabel(library.isFavourite(track.id) ? "إزالة من المفضلة" : "إضافة إلى المفضلة")
+                .accessibilityLabel(library.isFavourite(track.id) ? L("إزالة من المفضلة", "Remove from favourites") : L("إضافة إلى المفضلة", "Add to favourites"))
             }
             Scrubber(clock: player.clock)
             controls
@@ -107,11 +107,11 @@ struct PlayerView: View {
     /// أزرار التشغيل لا تنعكس مع العربية.
     private var controls: some View {
         HStack(spacing: 0) {
-            button("backward.end.fill", "السابق", action: player.previous)
-            button("gobackward.15", "ترجيع ١٥ ثانية") { player.skip(-15) }
+            button("backward.end.fill", L("السابق", "Previous"), action: player.previous)
+            button("gobackward.15", L("ترجيع ١٥ ثانية", "Back 15 seconds")) { player.skip(-15) }
             PlayButton(size: 72).padding(.horizontal, 8)
-            button("goforward.15", "تقديم ١٥ ثانية") { player.skip(15) }
-            button("forward.end.fill", "التالي", action: player.next).disabled(!player.hasNext).opacity(player.hasNext ? 1 : 0.35)
+            button("goforward.15", L("تقديم ١٥ ثانية", "Forward 15 seconds")) { player.skip(15) }
+            button("forward.end.fill", L("التالي", "Next"), action: player.next).disabled(!player.hasNext).opacity(player.hasNext ? 1 : 0.35)
         }
         .environment(\.layoutDirection, .leftToRight)
     }
@@ -123,26 +123,26 @@ struct PlayerView: View {
     private func extras(_ track: Track) -> some View {
         HStack(spacing: 0) {
             Menu {
-                Picker("السرعة", selection: Binding(get: { player.rate }, set: player.setRate)) {
+                Picker(L("السرعة", "Speed"), selection: Binding(get: { player.rate }, set: player.setRate)) {
                     ForEach(Player.rates, id: \.self) { Text($0.label).tag($0) }
                 }
             } label: { Text(player.rate.label).font(.bold()).frame(maxWidth: .infinity, minHeight: 44) }
-            .accessibilityLabel("سرعة التلاوة")
+            .accessibilityLabel(L("سرعة التلاوة", "Playback speed"))
             Menu {
-                Picker("مؤقت النوم", selection: Binding(get: { player.sleep }, set: player.setSleep)) {
-                    Text("بدون مؤقت").tag(SleepTimer.off)
-                    Text("نهاية المقطع").tag(SleepTimer.endOfTrack)
-                    ForEach([15, 30, 45, 60], id: \.self) { Text("بعد \($0.ar) دقيقة").tag(SleepTimer.minutes($0)) }
+                Picker(L("مؤقت النوم", "Sleep timer"), selection: Binding(get: { player.sleep }, set: player.setSleep)) {
+                    Text(L("بدون مؤقت", "No timer")).tag(SleepTimer.off)
+                    Text(L("نهاية المقطع", "End of this recitation")).tag(SleepTimer.endOfTrack)
+                    ForEach([15, 30, 45, 60], id: \.self) { Text(L("بعد \($0.ar) دقيقة", "After \($0.ar) minutes")).tag(SleepTimer.minutes($0)) }
                 }
             } label: { Image(systemName: player.sleep == .off ? "moon" : "moon.fill").font(.system(size: 20)).frame(maxWidth: .infinity, minHeight: 44) }
-            .accessibilityLabel(player.sleep == .off ? "مؤقت النوم" : "مؤقت النوم مفعّل")
+            .accessibilityLabel(player.sleep == .off ? L("مؤقت النوم", "Sleep timer") : L("مؤقت النوم مفعّل", "Sleep timer on"))
             downloadButton(track)
             ZStack {
                 Image(systemName: "airplayaudio").font(.system(size: 20)).accessibilityHidden(true)
-                RoutePicker().accessibilityLabel("اختيار السماعة")
+                RoutePicker().accessibilityLabel(L("اختيار السماعة", "Choose speaker"))
             }
             .frame(maxWidth: .infinity).frame(height: 44)
-            Button { showQueue = true } label: { Image(systemName: "list.bullet").font(.system(size: 20)).frame(maxWidth: .infinity, minHeight: 44) }.accessibilityLabel("قائمة التشغيل")
+            Button { showQueue = true } label: { Image(systemName: "list.bullet").font(.system(size: 20)).frame(maxWidth: .infinity, minHeight: 44) }.accessibilityLabel(L("قائمة التشغيل", "Queue"))
         }
         .foregroundStyle(Color.ivory)
     }
@@ -156,18 +156,18 @@ struct PlayerView: View {
                 }
                 .frame(width: 22, height: 22).frame(maxWidth: .infinity, minHeight: 44)
             }
-            .accessibilityLabel("إلغاء التنزيل")
+            .accessibilityLabel(L("إلغاء التنزيل", "Cancel download"))
         } else {
             let saved = downloads.isSaved(track.id)
             Button { downloads.start(track) } label: { Image(systemName: saved ? "arrow.down.circle.fill" : "arrow.down.circle").font(.system(size: 20)).frame(maxWidth: .infinity, minHeight: 44) }
                 .disabled(saved)
-                .accessibilityLabel(saved ? "محمّلة" : "تنزيل")
+                .accessibilityLabel(saved ? L("محمّلة", "Downloaded") : L("تنزيل", "Download"))
         }
     }
 }
 
 extension Float {
-    var label: String { (self == 1 ? "1" : self == 0.75 ? "0.75" : String(self)).arabicDigits.replacingOccurrences(of: ".", with: "٫") + "×" }
+    var label: String { (self == 1 ? "1" : self == 0.75 ? "0.75" : String(self)).arabicDigits.replacingOccurrences(of: ".", with: L("٫", ".")) + "×" }
 }
 
 struct Scrubber: View {
@@ -182,7 +182,7 @@ struct Scrubber: View {
             }
             .tint(.gold)
             .disabled(clock.duration == 0)
-            .accessibilityLabel("موضع التلاوة")
+            .accessibilityLabel(L("موضع التلاوة", "Position"))
             .accessibilityValue(Nufais.clock(shown))
             HStack {
                 Text(Nufais.clock(shown))
@@ -214,8 +214,8 @@ struct QueueView: View {
                     Button { player.jump(to: i) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(track.title).font(.medium()).foregroundStyle(i == player.index ? Color.goldText : .ink)
-                                Text(track.tag).font(.body(14, .subheadline)).foregroundStyle(Color.faded)
+                                Text(track.title.tr).font(.medium()).foregroundStyle(i == player.index ? Color.goldText : .ink)
+                                Text(track.tag.tr).font(.body(14, .subheadline)).foregroundStyle(Color.faded)
                             }
                             Spacer()
                             if i == player.index { Image(systemName: "speaker.wave.2.fill").foregroundStyle(Color.goldText) }
@@ -228,7 +228,7 @@ struct QueueView: View {
                 .plainList()
                 .onAppear { proxy.scrollTo(player.index, anchor: .center) }
             }
-            .navigationTitle("قائمة التشغيل")
+            .navigationTitle(L("قائمة التشغيل", "Queue"))
             .navigationBarTitleDisplayMode(.inline)
         }
     }

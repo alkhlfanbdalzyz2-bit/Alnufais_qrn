@@ -13,8 +13,8 @@ struct AzkarView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 16) {
-                        Picker("وقت الذكر", selection: $router.azkar) {
-                            ForEach(store.catalog.azkar) { Text($0.title).tag($0.id) }
+                        Picker(L("وقت الذكر", "Adhkar time"), selection: $router.azkar) {
+                            ForEach(store.catalog.azkar) { Text($0.title.tr).tag($0.id) }
                         }
                         .pickerStyle(.segmented)
                         .id("top")
@@ -28,14 +28,14 @@ struct AzkarView: View {
                 .onChange(of: router.azkar) { _ in proxy.scrollTo("top", anchor: .top) }
             }
             .background(Color.paper)
-            .navigationTitle(set?.fullTitle ?? "الأذكار")
+            .navigationTitle(set?.fullTitle ?? L("الأذكار", "Adhkar"))
             .toolbar {
                 Menu {
-                    Button { size = min(36, size + 3) } label: { Label("تكبير الخط", systemImage: "plus.magnifyingglass") }.disabled(size >= 36)
-                    Button { size = max(18, size - 3) } label: { Label("تصغير الخط", systemImage: "minus.magnifyingglass") }.disabled(size <= 18)
-                    if let set { Button { library.reset(set) } label: { Label("إعادة العدّ من البداية", systemImage: "arrow.counterclockwise") } }
+                    Button { size = min(36, size + 3) } label: { Label(L("تكبير الخط", "Larger text"), systemImage: "plus.magnifyingglass") }.disabled(size >= 36)
+                    Button { size = max(18, size - 3) } label: { Label(L("تصغير الخط", "Smaller text"), systemImage: "minus.magnifyingglass") }.disabled(size <= 18)
+                    if let set { Button { library.reset(set) } label: { Label(L("إعادة العدّ من البداية", "Restart the count"), systemImage: "arrow.counterclockwise") } }
                 } label: { Image(systemName: "textformat.size") }
-                .accessibilityLabel("خيارات الأذكار")
+                .accessibilityLabel(L("خيارات الأذكار", "Adhkar options"))
             }
             .miniPlayer()
         }
@@ -45,10 +45,10 @@ struct AzkarView: View {
         let done = library.done(set)
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(done == set.items.count ? "أتممتها اليوم، تقبّل الله منك" : "\(done.ar) من \(set.items.count.ar)").font(.medium()).foregroundStyle(Color.ink)
+                Text(done == set.items.count ? L("أتممتها اليوم، تقبّل الله منك", "Completed today. May Allah accept it from you") : L("\(done.ar) من \(set.items.count.ar)", "\(done.ar) of \(set.items.count.ar)")).font(.medium()).foregroundStyle(Color.ink)
                 Spacer()
-                if let id = set.audio, let track = store.track(id: id, title: set.fullTitle, tag: "بصوت الشيخ") {
-                    Button { Player.shared.play([track], at: id) } label: { Label("استمع", systemImage: "play.fill").font(.bold(14, .subheadline)) }.frame(minHeight: 44)
+                if let id = set.audio, let track = store.track(id: id, title: set.arabicTitle, tag: "بصوت الشيخ") {
+                    Button { Player.shared.play([track], at: id) } label: { Label(L("استمع", "Listen"), systemImage: "play.fill").font(.bold(14, .subheadline)) }.frame(minHeight: 44)
                 }
             }
             ProgressView(value: Double(done), total: Double(set.items.count)).tint(.emerald)
@@ -68,7 +68,7 @@ struct DhikrCard: View {
                 Text(dhikr.text).font(.quran(size)).lineSpacing(size * 0.35).foregroundStyle(Color.ink)
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 12) {
-                    Text(dhikr.source).font(.body(14, .subheadline)).foregroundStyle(Color.faded).multilineTextAlignment(.leading)
+                    Text(dhikr.source.tr).font(.body(14, .subheadline)).foregroundStyle(Color.faded).multilineTextAlignment(.leading)
                     Spacer()
                     ZStack {
                         Circle().stroke(Color.line, lineWidth: 3)
@@ -87,8 +87,8 @@ struct DhikrCard: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(dhikr.text)
-        .accessibilityValue(left == 0 ? "اكتمل" : "بقي \(left)")
-        .accessibilityHint("اضغط للعدّ")
+        .accessibilityValue(left == 0 ? L("اكتمل", "Completed") : L("بقي \(left)", "\(left) left"))
+        .accessibilityHint(L("اضغط للعدّ", "Tap to count"))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { library.count(dhikr) }
     }

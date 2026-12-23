@@ -16,6 +16,7 @@ xcrun simctl boot "$UDID"
 wait $D; d=$?; wait $R; r=$?; cat "$OUT"/build-*.txt
 [ $d = 0 ] && [ $r = 0 ] || exit 1
 xcrun simctl bootstatus "$UDID" -b > /dev/null
+mkdir -p ipa/Payload && cp -R build-Release/Build/Products/Release-iphoneos/Nufais.app ipa/Payload/ && (cd ipa && zip -qry "$OUT/Nufais-unsigned.ipa" Payload)
 du -sh build-Release/Build/Products/Release-iphoneos/Nufais.app | tee "$OUT/size.txt"
 xcrun simctl install "$UDID" build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app || exit 1
 shot() { xcrun simctl io "$UDID" screenshot "$OUT/$1.png" > /dev/null 2>&1; sips -Z 1400 "$OUT/$1.png" > /dev/null 2>&1; }
@@ -27,9 +28,9 @@ run() { # الاسم، الانتظار، متغيرات
   sleep "$w"; shot "$n"; }
 P=SIMCTL_CHILD_NUFAIS; A=${P}_SHOW_ALL=1
 U=https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-v1
-run home 12 $A
+run home 12
 run mushaf 6 $A ${P}_TAB=mushaf
-run recitations 6 $A ${P}_TAB=recitations
+run recitations 6 ${P}_TAB=recitations
 run shelf 6 $A ${P}_TAB=recitations ${P}_SHELF=riwayat
 run ramadan 6 $A ${P}_TAB=recitations ${P}_SHELF=ramadan
 run azkar 6 $A ${P}_TAB=azkar
@@ -42,8 +43,22 @@ xcrun simctl launch "$UDID" $ID > /dev/null; sleep 4; shot player-back
 run saved 14 $A ${P}_TAB=library ${P}_PAGE=downloads ${P}_SAVED=1
 run real-home 8 ${P}_TAB=mushaf # كما يراه المستخدم: ما له صوت فقط
 xcrun simctl ui "$UDID" appearance light; xcrun simctl spawn "$UDID" defaults write $ID appearance system
-run light-home 8 $A
+run light-home 8
 run light-azkar 6 $A ${P}_TAB=azkar ${P}_AZKAR=masa
+# فيديو معاينة
+xcrun simctl spawn "$UDID" defaults delete $ID lastPlayed; xcrun simctl spawn "$UDID" defaults write $ID appearance dark
+xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/tour.mp4" > /dev/null 2>&1 & V=$!
+sleep 2; run tour 62 ${P}_TOUR=1; kill -INT $V; wait $V
+xcrun simctl spawn "$UDID" defaults write $ID language en; xcrun simctl spawn "$UDID" defaults write $ID appearance dark
+run en-home 8
+run en-mushaf 6 ${P}_TAB=mushaf
+run en-recitations 6 ${P}_TAB=recitations
+run en-azkar 6 ${P}_TAB=azkar
+run en-library 6 ${P}_TAB=library
+run en-reminders 6 ${P}_TAB=library ${P}_PAGE=reminders
+run en-about 6 ${P}_TAB=library ${P}_PAGE=about
+run en-player 10 "${P}_PLAY=$U/s109.m4a,$U/s112.m4a" ${P}_PLAYER=1
+run switch-to-ar 12 ${P}_TAB=mushaf ${P}_SWITCH=1
 xcrun simctl terminate "$UDID" $ID
 # أصغر شاشة متوفرة
 SMALL=$(xcrun simctl list devices available | grep -E 'iPhone (SE|1[0-9]e|13 mini|12 mini)' | tail -1 | grep -oE '[0-9A-F-]{36}')
