@@ -1,0 +1,26 @@
+# ينسخ صوتيات التطبيق من audio-inbox إلى الإصدار audio-v1
+name: Audio release
+on:
+  push:
+    branches: [ios-app]
+    paths: ['.github/workflows/audio.yml', '.github/audio.py', '.github/audio-files.json']
+permissions:
+  contents: write
+concurrency:
+  group: audio
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - run: mkdir /tmp/w && cd /tmp/w && gh release download audio-inbox -p 1.zip -p 2.zip && python3 "$GITHUB_WORKSPACE/.github/audio.py"
+      - run: |
+          cd /tmp/w
+          gh release view audio-v1 > /dev/null 2>&1 || gh release create audio-v1 --target "$GITHUB_SHA" --latest=false --title "صوتيات تطبيق الشيخ أحمد النفيس" --notes "ملفات الصوت التي يشغّلها التطبيق. لا تحذفها."
+          ls final/* | xargs -n 20 gh release upload audio-v1 --clobber
+          n=$(gh api --paginate "repos/$GH_REPO/releases/tags/audio-v1" --jq '.assets|length'); echo "uploaded $n"; [ "$n" = "$(ls final | wc -l)" ]
