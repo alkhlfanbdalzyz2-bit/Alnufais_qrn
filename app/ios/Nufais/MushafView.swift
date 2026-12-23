@@ -35,7 +35,7 @@ struct MushafView: View {
                 }
             }
             .plainList()
-            .navigationTitle("المصحف المرتل")
+            .navigationTitle("المصحف المرتل".tr)
             .searchable(text: $query, prompt: L("اسم السورة أو رقمها", "Surah name or number"))
             .toolbar {
                 Button { onlySaved.toggle() } label: { Image(systemName: onlySaved ? "arrow.down.circle.fill" : "arrow.down.circle") }

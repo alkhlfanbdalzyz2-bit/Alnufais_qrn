@@ -142,12 +142,13 @@ struct HomeView: View {
             SectionTitle(L("الأقسام", "Sections"))
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(store.catalog.sections) { shelf in
-                    Button {
-                        router.recitationsPath = [shelf]
-                        router.tab = .recitations
-                    } label: { ShelfTile(shelf: shelf) }
-                    .buttonStyle(.plain)
-                    .disabled(shelf.isSoon)
+                    if shelf.isSoon { ShelfTile(shelf: shelf) } else {
+                        Button {
+                            router.recitationsPath = [shelf]
+                            router.tab = .recitations
+                        } label: { ShelfTile(shelf: shelf) }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
         }
@@ -159,18 +160,17 @@ struct ShelfTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Spacer()
-            Text(shelf.title.tr).font(.bold(18, .headline)).foregroundStyle(Color.ivory)
-            Text(shelf.isSoon ? L("قريبًا", "Coming soon") : shelf.count.clips).font(.body(14, .subheadline)).foregroundStyle(Color.ivory.opacity(0.75))
+            Text(shelf.title.tr).font(.bold(18, .headline)).foregroundStyle(shelf.isSoon ? Color.faded : Color.ivory)
+            Text(shelf.isSoon ? L("قريبًا", "Coming soon") : shelf.count.clips).font(shelf.isSoon ? .bold(14, .subheadline) : .body(14, .subheadline)).foregroundStyle(shelf.isSoon ? Color.goldText : Color.ivory.opacity(0.75))
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
         .padding(16)
         .background(alignment: .topTrailing) {
-            EightStar().stroke(Color.gold.opacity(0.5), lineWidth: 1).frame(width: 110, height: 110).offset(x: -34, y: -34).accessibilityHidden(true)
+            EightStar().stroke(Color.gold.opacity(shelf.isSoon ? 0.25 : 0.5), lineWidth: 1).frame(width: 110, height: 110).offset(x: -34, y: -34).accessibilityHidden(true)
         }
-        .background(Color.pine)
+        .background(shelf.isSoon ? Color.card : Color.pine)
         .clipShape(RoundedRectangle(cornerRadius: 16))
-        .opacity(shelf.isSoon ? 0.55 : 1)
         .accessibilityElement(children: .combine)
     }
 }

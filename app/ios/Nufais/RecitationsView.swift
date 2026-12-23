@@ -20,7 +20,7 @@ struct RecitationsView: View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 ForEach(store.catalog.sections) { shelf in
-                    NavigationLink(value: shelf) { ShelfTile(shelf: shelf) }.buttonStyle(.plain).disabled(shelf.isSoon)
+                    if shelf.isSoon { ShelfTile(shelf: shelf) } else { NavigationLink(value: shelf) { ShelfTile(shelf: shelf) }.buttonStyle(.plain) }
                 }
             }
             .padding(20)

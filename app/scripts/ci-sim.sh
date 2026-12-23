@@ -44,6 +44,7 @@ run saved 14 $A ${P}_TAB=library ${P}_PAGE=downloads ${P}_SAVED=1
 run real-home 8 ${P}_TAB=mushaf # كما يراه المستخدم: ما له صوت فقط
 xcrun simctl ui "$UDID" appearance light; xcrun simctl spawn "$UDID" defaults write $ID appearance system
 run light-home 8
+run light-recitations 6 ${P}_TAB=recitations
 run light-azkar 6 $A ${P}_TAB=azkar ${P}_AZKAR=masa
 # فيديو معاينة
 xcrun simctl spawn "$UDID" defaults delete $ID lastPlayed; xcrun simctl spawn "$UDID" defaults write $ID appearance dark
