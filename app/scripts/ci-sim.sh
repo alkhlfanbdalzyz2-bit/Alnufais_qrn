@@ -26,16 +26,17 @@ run() { # الاسم، الانتظار، متغيرات
   for _ in $(seq 60); do grep -qa NTEST "$OUT/$n.log" && break; sleep 1; done # الشاشة ظهرت فعلًا
   sleep "$w"; shot "$n"; }
 P=SIMCTL_CHILD_NUFAIS; A=${P}_SHOW_ALL=1
-U=https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-inbox
+U=https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-v1
 run home 12 $A
 run mushaf 6 $A ${P}_TAB=mushaf
 run recitations 6 $A ${P}_TAB=recitations
 run shelf 6 $A ${P}_TAB=recitations ${P}_SHELF=riwayat
+run ramadan 6 $A ${P}_TAB=recitations ${P}_SHELF=ramadan
 run azkar 6 $A ${P}_TAB=azkar
 run library 6 $A ${P}_TAB=library
 run reminders 6 $A ${P}_TAB=library ${P}_PAGE=reminders
 run about 6 $A ${P}_TAB=library ${P}_PAGE=about
-run player 24 $A "${P}_PLAY=$U/109.-.m4a,$U/default.m4a" ${P}_PLAYER=1 ${P}_DOWNLOAD=1
+run player 24 $A "${P}_PLAY=$U/s109.m4a,$U/t067.m4a" ${P}_PLAYER=1 ${P}_DOWNLOAD=1
 xcrun simctl launch "$UDID" com.apple.Preferences > /dev/null; sleep 45; shot background # ينتهي المقطع الأول ويبدأ الثاني في الخلفية
 xcrun simctl launch "$UDID" $ID > /dev/null; sleep 4; shot player-back
 run saved 14 $A ${P}_TAB=library ${P}_PAGE=downloads ${P}_SAVED=1
@@ -44,5 +45,12 @@ xcrun simctl ui "$UDID" appearance light; xcrun simctl spawn "$UDID" defaults wr
 run light-home 8 $A
 run light-azkar 6 $A ${P}_TAB=azkar ${P}_AZKAR=masa
 xcrun simctl terminate "$UDID" $ID
+# أصغر شاشة متوفرة
+SMALL=$(xcrun simctl list devices available | grep -E 'iPhone (SE|1[0-9]e|13 mini|12 mini)' | tail -1 | grep -oE '[0-9A-F-]{36}')
+if [ -n "$SMALL" ]; then
+  BIG=$UDID; UDID=$SMALL; xcrun simctl shutdown "$BIG"; xcrun simctl bootstatus "$UDID" -b > /dev/null; xcrun simctl list devices | grep "$UDID" >> "$OUT/device.txt"
+  xcrun simctl install "$UDID" build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app
+  run small-home 6 $A; run small-player 10 $A "${P}_PLAY=$U/s109.m4a" ${P}_PLAYER=1; run small-mushaf 6 $A ${P}_TAB=mushaf
+fi
 for f in player saved real-home; do echo "== $f"; grep -a NTEST "$OUT/$f.log"; done > "$OUT/summary.txt"
 cat "$OUT/summary.txt"
