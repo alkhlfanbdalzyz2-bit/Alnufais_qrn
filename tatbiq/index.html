@@ -106,7 +106,7 @@ const pts=(c,r)=>{const o=[];for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2
 const star=(n,done)=>`<svg width="44" height="44" aria-hidden="true"><polygon points="${pts(22,21)}" fill="${done?'#1E7A5C':'none'}" stroke="${done?'#1E7A5C':'#D9B45F'}" stroke-width="1.200"/><text x="22" y="27" text-anchor="middle" font-size="14" font-weight="500" fill="${done?'#F3E9CF':'var(--gt)'}">${ar(n)}</text></svg>`;
 /* المحتوى */
 const T={};
-const track=(id,title,tag)=>{if(!C.audio[id])return null;const t={id,title,tag,url:C.audio[id]};T[id]=T[id]||t;return t},item=i=>track(i.id,i.title,i.tag),surah=s=>track(s.id,'سورة '+s.name,'المصحف المرتل');
+const track=(id,title,tag)=>{if(!C.audio[id])return null;const t={id,title,tag,url:'/tatbiq/sound/'+C.audio[id].split('/').pop()};T[id]=T[id]||t;return t},item=i=>track(i.id,i.title,i.tag),surah=s=>track(s.id,'سورة '+s.name,'المصحف المرتل');
 const cur=()=>Q[I],setOf=id=>C.azkar.find(a=>a.id===id),full=a=>tr(a.id==='salah'?'الأذكار بعد الصلاة':'أذكار '+a.title),left=d=>Math.max(0,d.count-(S.cnt[d.id]||0)),doneOf=a=>a.items.filter(d=>!left(d)).length;
 const zicon={sabah:'azkar',masa:'sunset',nawm:'moon',salah:'hands'};
 let lists={};
