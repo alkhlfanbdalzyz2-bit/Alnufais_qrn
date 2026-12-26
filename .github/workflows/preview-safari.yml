@@ -15,6 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip3 install --break-system-packages -q selenium
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q selenium
           sudo safaridriver --enable
-          python3 .github/preview-safari.py
+          /tmp/v/bin/python .github/preview-safari.py
