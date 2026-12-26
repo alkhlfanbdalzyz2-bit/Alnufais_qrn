@@ -56,6 +56,7 @@ struct PlayerView: View {
     @ObservedObject private var downloads = Downloads.shared
     @Environment(\.dismiss) private var dismiss
     @State private var showQueue = false
+    @State private var fullVideo = false
 
     var body: some View {
         ZStack {
@@ -77,14 +78,7 @@ struct PlayerView: View {
             }
             .foregroundStyle(Color.ivory)
             Spacer(minLength: 0)
-            ZStack(alignment: .bottom) {
-                EightStar().fill(Color.pine)
-                Image("Sheikh").resizable().scaledToFit().clipShape(EightStar())
-                EightStar().stroke(Color.gold, lineWidth: 1.5)
-            }
-            .aspectRatio(1, contentMode: .fit)
-            .frame(maxWidth: 320)
-            .accessibilityHidden(true)
+            if track.isVideo { video } else { art }
             Spacer(minLength: 0)
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -102,6 +96,37 @@ struct PlayerView: View {
             extras(track)
         }
         .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 16)
+    }
+
+    private var art: some View {
+        ZStack(alignment: .bottom) {
+            EightStar().fill(Color.pine)
+            Image("Sheikh").resizable().scaledToFit().clipShape(EightStar())
+            EightStar().stroke(Color.gold, lineWidth: 1.5)
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .frame(maxWidth: 320)
+        .accessibilityHidden(true)
+    }
+
+    private var video: some View {
+        ZStack(alignment: .bottomTrailing) {
+            Color.black
+            if !fullVideo { VideoSurface() }
+            Button { fullVideo = true } label: {
+                Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.ivory)
+                    .frame(width: 44, height: 44).background(.black.opacity(0.5), in: Circle())
+            }
+            .padding(8)
+            .accessibilityLabel(L("ملء الشاشة", "Full screen"))
+        }
+        .aspectRatio(16 / 9, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.gold.opacity(0.5)))
+        .fullScreenCover(isPresented: $fullVideo) { FullVideo() }
+        #if DEBUG
+        .onAppear { if ProcessInfo.processInfo.environment["NUFAIS_FULL"] != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { fullVideo = true } } }
+        #endif
     }
 
     /// أزرار التشغيل لا تنعكس مع العربية.
@@ -192,6 +217,48 @@ struct Scrubber: View {
             .font(.body(13, .footnote)).monospacedDigit().foregroundStyle(Color.ivory.opacity(0.7))
         }
         .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+/// صورة المقطع المرئي، والصوت والأزرار من المشغّل نفسه.
+struct VideoSurface: UIViewRepresentable {
+    final class Surface: UIView {
+        override static var layerClass: AnyClass { AVPlayerLayer.self }
+    }
+    func makeUIView(context: Context) -> Surface {
+        let view = Surface()
+        view.isUserInteractionEnabled = false
+        (view.layer as? AVPlayerLayer)?.player = Player.shared.player
+        return view
+    }
+    func updateUIView(_ view: Surface, context: Context) {}
+}
+
+/// ملء الشاشة بالعرض، والتطبيق يبقى رأسيًا.
+struct FullVideo: View {
+    @ObservedObject private var player = Player.shared
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        GeometryReader { space in
+            ZStack(alignment: .topLeading) {
+                VideoSurface().contentShape(Rectangle()).onTapGesture(perform: player.toggle)
+                    .accessibilityElement().accessibilityAddTraits(.isButton).accessibilityLabel(player.isPlaying ? L("إيقاف مؤقت", "Pause") : L("تشغيل", "Play"))
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.ivory).frame(width: 44, height: 44).background(.black.opacity(0.5), in: Circle())
+                }
+                .padding(24)
+                .accessibilityLabel(L("إغلاق", "Close"))
+                if !player.isPlaying { PlayButton(size: 72).frame(maxWidth: .infinity, maxHeight: .infinity) }
+            }
+            .frame(width: space.size.height, height: space.size.width)
+            .rotationEffect(.degrees(90))
+            .position(x: space.size.width / 2, y: space.size.height / 2)
+        }
+        .background(Color.black)
+        .ignoresSafeArea()
+        .statusBarHidden()
+        .onChange(of: player.current?.isVideo ?? false) { if !$0 { dismiss() } }
     }
 }
 

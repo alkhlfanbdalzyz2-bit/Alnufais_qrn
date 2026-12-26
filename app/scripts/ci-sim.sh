@@ -50,6 +50,9 @@ run light-azkar 6 $A ${P}_TAB=azkar ${P}_AZKAR=masa
 xcrun simctl spawn "$UDID" defaults delete $ID lastPlayed; xcrun simctl spawn "$UDID" defaults write $ID appearance dark
 xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/tour.mp4" > /dev/null 2>&1 & V=$!
 sleep 2; run tour 62 ${P}_TOUR=1; kill -INT $V; wait $V
+# المقطع المرئي داخل المشغّل وبملء الشاشة
+run video 10 "${P}_PLAY=file://$(cd "$OUT" && pwd -P)/tour.mp4" ${P}_PLAYER=1
+run video-full 10 "${P}_PLAY=file://$(cd "$OUT" && pwd -P)/tour.mp4" ${P}_PLAYER=1 ${P}_FULL=1
 xcrun simctl spawn "$UDID" defaults write $ID language en; xcrun simctl spawn "$UDID" defaults write $ID appearance dark
 run en-home 8
 run en-mushaf 6 ${P}_TAB=mushaf
@@ -68,5 +71,5 @@ if [ -n "$SMALL" ]; then
   xcrun simctl install "$UDID" build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app
   run small-home 6 $A; run small-player 10 $A "${P}_PLAY=$U/s109.m4a" ${P}_PLAYER=1; run small-mushaf 6 $A ${P}_TAB=mushaf
 fi
-for f in player saved real-home; do echo "== $f"; grep -a NTEST "$OUT/$f.log"; done > "$OUT/summary.txt"
+for f in player saved real-home video; do echo "== $f"; grep -a NTEST "$OUT/$f.log"; done > "$OUT/summary.txt"
 cat "$OUT/summary.txt"

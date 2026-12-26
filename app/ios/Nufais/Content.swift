@@ -134,6 +134,7 @@ struct Track: Codable, Identifiable, Hashable {
     let title: String
     let tag: String
     let url: String
+    var isVideo: Bool { URL(string: url)?.pathExtension.lowercased() == "mp4" }
 }
 
 extension String {

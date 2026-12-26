@@ -25,7 +25,8 @@ final class Player: ObservableObject {
     let clock = PlayerClock()
 
     private(set) var lastError: Error?
-    private let player = AVPlayer()
+    /// تقرؤه شاشة المشغّل لعرض المقاطع المرئية.
+    let player = AVPlayer()
     private var observers: [NSKeyValueObservation] = []
     private var itemObserver: NSKeyValueObservation?
     private var pendingSeek: Double?
@@ -41,6 +42,7 @@ final class Player: ObservableObject {
     var hasNext: Bool { queue.indices.contains(index + 1) }
 
     private init() {
+        player.audiovisualBackgroundPlaybackPolicy = .continuesIfPossible // صوت المقطع المرئي يكمل والشاشة مقفلة
         player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main) { [weak self] _ in self?.tick() }
         observers.append(player.observe(\.timeControlStatus) { [weak self] _, _ in
             DispatchQueue.main.async { self?.refresh() }
@@ -144,7 +146,7 @@ final class Player: ObservableObject {
         var options: [String: Any] = [:]
         // بعض الخوادم لا تذكر أن الملف صوتي
         if #available(iOS 17.0, *), !source.isFileURL {
-            options[AVURLAssetOverrideMIMETypeKey] = source.pathExtension.lowercased() == "mp3" ? "audio/mpeg" : "audio/mp4"
+            options[AVURLAssetOverrideMIMETypeKey] = ["mp3": "audio/mpeg", "mp4": "video/mp4"][source.pathExtension.lowercased()] ?? "audio/mp4"
         }
         let item = AVPlayerItem(asset: AVURLAsset(url: source, options: options))
         item.audioTimePitchAlgorithm = .timeDomain

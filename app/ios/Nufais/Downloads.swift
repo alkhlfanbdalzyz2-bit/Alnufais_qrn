@@ -36,7 +36,7 @@ final class Downloads: NSObject, ObservableObject, URLSessionDownloadDelegate {
 
     static func file(for track: Track) -> URL {
         let ext = URL(string: track.url)?.pathExtension.lowercased() ?? ""
-        return folder.appendingPathComponent(track.id + "." + (["m4a", "mp3"].contains(ext) ? ext : "m4a"))
+        return folder.appendingPathComponent(track.id + "." + (["m4a", "mp3", "mp4"].contains(ext) ? ext : "m4a"))
     }
 
     private static func track(_ task: URLSessionTask) -> Track? {
