@@ -1,0 +1,9 @@
+NTEST t=1798247764 playing=true loading=true index=0 pos=0.0 dur=0.0 saved=1 error=- dl=-
+NTEST t=1798247765 playing=true loading=false index=0 pos=1.000339297 dur=73.52166666666666 saved=1 error=- dl=-
+NTEST t=1798247767 playing=true loading=false index=0 pos=3.000211903 dur=73.52166666666666 saved=1 error=- dl=-
+NTEST t=1798247769 playing=true loading=false index=0 pos=5.000218547 dur=73.52166666666666 saved=1 error=- dl=-
+NTEST t=1798247771 playing=true loading=false index=0 pos=7.00020741 dur=73.52166666666666 saved=1 error=- dl=-
+NTEST t=1798247773 playing=true loading=false index=0 pos=9.000245534 dur=73.52166666666666 saved=1 error=- dl=-
+NTEST t=1798247775 playing=true loading=false index=0 pos=11.000262211 dur=73.52166666666666 saved=1 error=- dl=-
+NTEST t=1798247777 playing=true loading=false index=0 pos=13.000241433 dur=73.52166666666666 saved=1 error=- dl=-
+com.alnufaisqrn.app: 29025

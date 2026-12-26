@@ -1,0 +1,46 @@
+-file /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Objects-normal/arm64/Nufais.SwiftFileList --source-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Objects-normal/x86_64/Nufais.SwiftFileList --metadata-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Nufais.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Nufais.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Objects-normal/arm64/Nufais.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Objects-normal/x86_64/Nufais.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 01:06:57.355 appintentsmetadataprocessor[11205:41289] Starting appintentsmetadataprocessor export
+2026-12-26 01:06:57.361 appintentsmetadataprocessor[11205:41289] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/Info.plist --temp-dir-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/ssu --bundle-id com.alnufaisqrn.app --product-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app --extracted-metadata-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/Metadata.appintents --metadata-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Intermediates.noindex/Nufais.build/Debug-iphonesimulator/Nufais.build/Nufais.DependencyMetadataFileList --source-file /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/Info.plist --archive-ssu-assets
+2026-12-26 01:06:57.415 appintentsnltrainingprocessor[11206:41291] Parsing options for appintentsnltrainingprocessor
+2026-12-26 01:06:57.417 appintentsnltrainingprocessor[11206:41291] Starting AppIntents SSU YAML Generation
+2026-12-26 01:06:57.417 appintentsnltrainingprocessor[11206:41291] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/Nufais.debug.dylib (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/Nufais.debug.dylib
+
+CodeSign /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/__preview.dylib (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app/__preview.dylib
+
+CodeSign /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app
+
+RegisterExecutionPolicyException /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app
+
+Validate /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    builtin-validationUtility /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    /usr/bin/touch -c /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Debug/Build/Products/Debug-iphonesimulator/Nufais.app
+
+** BUILD SUCCEEDED **
+
