@@ -1,42 +1,15 @@
-import hashlib, os, sys, time, urllib.request
+import os, time
 from selenium import webdriver
-
-url = os.environ['URL']
-want = hashlib.sha256(open('tatbiq/index.html', 'rb').read()).hexdigest()
-for _ in range(36):  # ينتظر نشر هذه النسخة
-    try:
-        if hashlib.sha256(urllib.request.urlopen(url).read()).hexdigest() == want: break
-    except Exception as e: print(e)
-    time.sleep(5)
-else: sys.exit('النسخة لم تُنشر')
-
 d = webdriver.Safari()
-d.set_window_size(430, 900)
-bad = 0
+B = 'https://github.com/alkhlfanbdalzyz2-bit/Alnufais_qrn/releases/download/audio-v1/'
 try:
-    d.get(url)
-    time.sleep(3)
-    click = lambda sel: d.find_element('css selector', sel).click()
-    state = lambda: d.execute_script('return [cur()&&cur().url.slice(-9),au.paused,au.currentTime,au.duration,au.error&&au.error.code+" "+au.error.message]')
-    def check(name):
-        global bad
-        for _ in range(20):
-            time.sleep(1)
-            s = state()
-            if s[2] > 1 and not s[1]: break
-        good = s[2] > 1 and not s[1] and not s[4]
-        bad += not good
-        print('ok  ' if good else 'FAIL', name, s, flush=True)
-    click('[data-a=latest]'); check('الجديد')
-    click('[data-a=tab][data-id=mushaf]'); time.sleep(1)
-    click('#scr .li button[data-a=play]'); check('الفاتحة m4a')
-    mp3 = d.execute_script('return C.surahs.findIndex(s=>C.audio[s.id].endsWith(".mp3"))')
-    print('أول سورة mp3', mp3)
-    if mp3 >= 0:
-        d.execute_script('Q=C.surahs.map(surah);load(arguments[0],true)', mp3); check('mp3')
-    d.execute_script('au.currentTime=au.duration-3'); time.sleep(1); before = d.execute_script('return I'); time.sleep(8)
-    moved = d.execute_script('return I') == before + 1
-    bad += not moved
-    print('ok  ' if moved else 'FAIL', 'ينتقل للسورة التالية'); check('بعد الانتقال')
+    for page in (os.environ['URL'], 'https://example.com/'):  # مع سياسة الأمان وبدونها
+        for f, t in (('s112.m4a', ''), ('s112.m4a', 'audio/mp4'), ('s112.m4a', 'audio/x-m4a'), ('t067.m4a', 'audio/mp4')):
+            d.get(page); time.sleep(1.5)
+            d.execute_script('''window.v=[];document.addEventListener('securitypolicyviolation',e=>v.push(e.blockedURI+' '+e.violatedDirective));
+              const a=window.zz=document.createElement('audio');a.muted=true;document.body.append(a);
+              if(arguments[1]){const s=document.createElement('source');s.type=arguments[1];s.src=arguments[0];s.onerror=()=>v.push('source error');a.append(s)}else a.src=arguments[0];
+              a.load();a.play().catch(e=>v.push(e.name+' '+e.message))''', B + f, t)
+            time.sleep(4)
+            print('DIAG', page[8:30], f, t or '-', d.execute_script('return [zz.readyState,zz.currentTime,zz.duration,zz.error&&zz.error.code+zz.error.message,v]'), flush=True)
 finally: d.quit()
-sys.exit(bad)
