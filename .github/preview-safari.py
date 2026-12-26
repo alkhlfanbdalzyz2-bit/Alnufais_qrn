@@ -39,7 +39,7 @@ try:
         print('ok  ' if good else 'FAIL', name, s, flush=True)
     click('[data-a=latest]'); check('الجديد')
     click('[data-a=tab][data-id=mushaf]'); time.sleep(1)
-    print('التبويب', d.execute_script('return S.tab')); click('#scr .li button[data-a=play]'); check('الفاتحة m4a')
+    tab = d.execute_script('return S.tab'); bad += tab != 'mushaf'; print('ok  ' if tab == 'mushaf' else 'FAIL', 'التبويب', tab); click('#scr .li button[data-a=play]'); check('الفاتحة m4a')
     mp3 = d.execute_script('return C.surahs.findIndex(s=>C.audio[s.id].endsWith(".mp3"))')
     print('أول سورة mp3', mp3)
     if mp3 >= 0:

@@ -19,6 +19,8 @@
 @font-face{font-family:Amiri;src:url(AmiriQuran-Regular.woff2);font-display:swap}
 :root{--paper:#F4EEDF;--card:#FFFDF7;--ink:#14110B;--faded:#5E5644;--gt:#7F5E17;--line:#DDD2B8;--gold:#D9B45F;--em:#1E7A5C;--pine:#123A2C;--ivory:#F3E9CF;--seg:#e4dcc8;--segon:#fff;--bar:#fffdf7d9;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 .dark{--paper:#0A0E0C;--card:#141B17;--ink:#F3E9CF;--faded:#B9AE93;--gt:#D9B45F;--line:#2A332D;--seg:#1b211d;--segon:#565d58;--bar:#1b211dd9}
+/* شريط أدوات Netlify يغطي التبويبات في روابط المعاينة */
+body>iframe,iframe[src*="netlify"]{display:none!important}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#000}
 body{font:400 16px/1.6 Plex,sans-serif;-webkit-text-size-adjust:100%}
