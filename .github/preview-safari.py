@@ -16,7 +16,9 @@ bad = 0
 try:
     d.get(url)
     time.sleep(3)
-    click = lambda sel: d.find_element('css selector', sel).click()
+    def click(sel):
+        time.sleep(1)
+        d.find_element('css selector', sel).click()
     state = lambda: d.execute_script('return [cur()&&cur().url.slice(-9),au.paused,au.currentTime,au.duration,au.error&&au.error.code+" "+au.error.message]')
     def check(name):
         global bad
