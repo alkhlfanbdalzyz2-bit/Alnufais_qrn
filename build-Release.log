@@ -1,0 +1,34 @@
+iftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.uZpiZ9/Metal.xctoolchain --module-name Nufais --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.alnufaisqrn.app --output /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app/Nufais --dependency-file /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Objects-normal/arm64/Nufais_dependency_info.dat --stringsdata-file /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Objects-normal/arm64/Nufais.SwiftFileList --metadata-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Nufais.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Nufais.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Objects-normal/arm64/Nufais.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 01:00:08.202 appintentsmetadataprocessor[6386:23509] Starting appintentsmetadataprocessor export
+2026-12-26 01:00:08.223 appintentsmetadataprocessor[6386:23509] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app.dSYM /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app/Nufais (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app/Nufais -o /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app.dSYM
+
+AppIntentsSSUTraining (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app/Info.plist --temp-dir-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/ssu --bundle-id com.alnufaisqrn.app --product-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app --extracted-metadata-path /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app/Metadata.appintents --metadata-file-list /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Intermediates.noindex/Nufais.build/Release-iphoneos/Nufais.build/Nufais.DependencyMetadataFileList --source-file /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app/Info.plist --archive-ssu-assets
+2026-12-26 01:00:08.376 appintentsnltrainingprocessor[6389:23524] Parsing options for appintentsnltrainingprocessor
+2026-12-26 01:00:08.379 appintentsnltrainingprocessor[6389:23524] Starting AppIntents SSU YAML Generation
+2026-12-26 01:00:08.387 appintentsnltrainingprocessor[6389:23524] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app
+
+Validate /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    builtin-validationUtility /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app -validate-for-store -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app (in target 'Nufais' from project 'Nufais')
+    cd /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/ios
+    /usr/bin/touch -c /Users/runner/work/Alnufais_qrn/Alnufais_qrn/app/build-Release/Build/Products/Release-iphoneos/Nufais.app
+
+** BUILD SUCCEEDED **
+

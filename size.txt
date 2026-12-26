@@ -1,0 +1,1 @@
+5.5M	build-Release/Build/Products/Release-iphoneos/Nufais.app
