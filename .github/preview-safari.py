@@ -11,13 +11,14 @@ for _ in range(36):  # ينتظر نشر هذه النسخة
 else: sys.exit('النسخة لم تُنشر')
 
 d = webdriver.Safari()
-d.set_window_size(430, 900)
+d.set_window_rect(0, 30, 430, 620)
 bad = 0
 try:
     d.get(url)
     time.sleep(3)
     def click(sel):
         time.sleep(1)
+        print('زر', sel, d.execute_script('const e=document.querySelector(arguments[0]),b=e.getBoundingClientRect(),h=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return [Math.round(b.y),innerHeight,screen.height,screenY,e.contains(h)]', sel), flush=True)
         d.find_element('css selector', sel).click()
     state = lambda: d.execute_script('return [cur()&&cur().url.slice(-9),au.paused,au.currentTime,au.duration,au.error&&au.error.code+" "+au.error.message]')
     def check(name):
