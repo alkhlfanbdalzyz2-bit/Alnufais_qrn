@@ -27,6 +27,7 @@ try:
         except Exception as e:
             print('ضغطة سفاري رُفضت', repr(e)[:90], flush=True)
             ActionChains(d).move_to_element(d.find_element('css selector', sel)).click().perform()
+    print('عناصر الصفحة', d.execute_script('return [...document.body.children].map(e=>e.outerHTML.slice(0,160))'), flush=True)
     state = lambda: d.execute_script('return [cur()&&cur().url.slice(-9),au.paused,au.currentTime,au.duration,au.error&&au.error.code+" "+au.error.message]')
     def check(name):
         global bad

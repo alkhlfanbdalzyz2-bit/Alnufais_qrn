@@ -87,6 +87,9 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#fff
 <audio id="au" preload="none"></audio>
 <script>
 "use strict";
+/* يزيل ما يضيفه Netlify فوق صفحات المعاينة، فهو يغطي التبويبات */
+const clean=()=>{for(const e of[...document.body.children,...document.documentElement.children])if(!['HEAD','BODY','SCRIPT','STYLE'].includes(e.tagName)&&e.id!=='app'&&e.id!=='au')e.remove()};
+const watch=new MutationObserver(clean);watch.observe(document.documentElement,{childList:true});watch.observe(document.body,{childList:true});
 const $=s=>document.querySelector(s),au=$('#au'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const db={get(k,d){try{return JSON.parse(localStorage.getItem('app.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('app.'+k,JSON.stringify(v))}catch{}}};
 const now=new Date(),day=now.toDateString();
