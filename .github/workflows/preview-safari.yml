@@ -1,0 +1,20 @@
+# يفتح معاينة التطبيق في سفاري على ماك ويتأكد أن الصوت الحقيقي يعمل
+name: Preview in Safari
+on:
+  push:
+    branches: [app-preview]
+    paths: ['tatbiq/**', '.github/**']
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 12
+    env:
+      URL: https://deploy-preview-14--alnufaisqrn.netlify.app/tatbiq/
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip3 install --break-system-packages -q selenium
+          sudo safaridriver --enable
+          python3 .github/preview-safari.py
